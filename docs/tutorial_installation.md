@@ -2,7 +2,7 @@
 
 Ce tutoriel s’adresse aux utilisateurs et aux testeurs de release. Une release précompilée contient déjà le client Rust, le daemon, `model.onnx`, `tokenizer.json`, le runtime ONNX Runtime propre à la plateforme et le corpus intégré. **Rust, Cargo et Python ne sont pas nécessaires sur la machine de l’utilisateur.**
 
-> ⚠️ Pour une installation sémantique fonctionnelle, utilise la release corrigée **v1.2.1 ou ultérieure**. La release publique `v1.2.0` contient une bibliothèque ONNX Runtime trop ancienne pour la version du crate `ort` utilisée par le daemon.
+> Pour une installation sémantique fonctionnelle, utilise la release corrigée **v1.2.1 ou ultérieure**. La release publique `v1.2.0` contient une bibliothèque ONNX Runtime trop ancienne pour la version du crate `ort` utilisée par le daemon.
 
 ## Choisir une source
 
