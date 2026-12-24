@@ -6,11 +6,11 @@
 
 **EveryCli** is a natural-language command-line assistant. You describe your intent — in English or French — and it retrieves the matching shell command from a local corpus. Search runs entirely on your machine: a native Rust daemon combines lexical matching with semantic reranking through ONNX Runtime, with no API key and no network call. The move from the historical Python/PyInstaller flow to this native Rust stack means end users no longer need Rust, Cargo or Python — a prebuilt archive is enough.
 
-> 🛟 **Safety first.** EveryCli **never** runs a command on your behalf. Results are shown for you to read; `--run` always asks for confirmation, and shell wrappers only place the command in an editable buffer.
+> **Safety first.** EveryCli **never** runs a command on your behalf. Results are shown for you to read; `--run` always asks for confirmation, and shell wrappers only place the command in an editable buffer.
 
 ---
 
-## 🌱 Origin & purpose
+## Origin & purpose
 
 EveryCli grew out of a small daily friction. Whenever a CLI command slipped my mind, I'd ask an online LLM — and each lookup added two or three seconds of waiting. That delay sounds small, but it can be enough to break context: you switch to another tab, start another task, and later have to reconstruct what you were doing. Digital attention is not split without cost; rapid task switching increases the effort of resuming context and the risk of losing the thread [1].
 
@@ -20,7 +20,7 @@ The idea was to keep that loop **inside the terminal** — describe the intent, 
 
 [1]: https://www.nngroup.com/articles/serial-task-switching/ "Nielsen Norman Group — Serial Task Switching"
 
-## 🪧 Who it's for
+## Who it's for
 
 | Audience | What EveryCli offers |
 |---|---|
@@ -30,7 +30,7 @@ The idea was to keep that loop **inside the terminal** — describe the intent, 
 | **Release testers** | A reproducible install/search/uninstall runbook |
 | **Contributors & integrators** | A documented Rust workspace, daemon protocol and shell contract |
 
-## 🧬 Architecture first
+## Architecture first
 
 EveryCli separates the user interface from the more expensive semantic computation. The Rust client receives your intent and communicates with a local daemon that keeps the model in memory and answers searches quickly. This avoids reloading the model for every command and helps you stay in the terminal on both Ubuntu/Linux and Windows.
 
@@ -48,29 +48,29 @@ everycli-rs  ── JSON/TCP localhost ──▶  everycli-daemon
 
 The daemon listens only on `127.0.0.1:51821`; it is not a public network API. It combines the YAML corpus, ONNX model and platform-native runtime. The client also keeps a local lexical fallback so search remains useful when the daemon is unavailable.
 
-📖 **Architecture deep dive:** components, daemon role, protocol, model, runtime, corpus and lifecycle → **[docs/explanation_architecture.md](docs/explanation_architecture.md)**.
+**Architecture deep dive:** components, daemon role, protocol, model, runtime, corpus and lifecycle → **[docs/explanation_architecture.md](docs/explanation_architecture.md)**.
 
-## 🗝️ Key features
+## Key features
 
-- 🔎 **Natural-language search** — describe what you want to do instead of memorizing syntax, using a corpus organized by namespace (Git, Docker, Compose, npm, SSH, Python, Linux…).
-- 🧬 **Hybrid local ranking** — lexical matching and ONNX semantic reranking are fused on your machine to surface relevant commands without sending your query to the cloud.
-- 🌍 **Bilingual search** — write your request in English, French or a mixed query, without mentally translating a command or its description.
-- 🛰️ **Fast local daemon** — the model stays loaded on `127.0.0.1:51821`, allowing repeated searches to answer in a few hundred milliseconds after the first load on tested hardware, on Ubuntu/Linux and Windows, so you can stay in the work rhythm instead of waiting for a remote request.
-- ✍️ **Add your own commands** — with `add`, `list` and `remove`, you gradually build a personal corpus; its files remain separate from the built-in corpus and survive updates.
-- 🤝 **Optional AI assistance** — when no local command matches sufficiently, `everycli ask` can request a proposal from an OpenAI-compatible API and add it to your corpus, so you do not need to repeat a remote lookup for the same need later.
-- 🛡️ **Review before execution** — Sentinel (`everycli plan`) can review a retrieved command and flag risks before you decide whether to run it.
-- 🐚 **Shell integration** — the interactive picker, `--json`, `--copy` and deterministic `--shell` protocol support human and scriptable workflows without automatic execution.
-- 📦 **No development dependencies for end users** — a prebuilt release includes the binaries, model, tokenizer, runtime and corpus; end users do not need Rust, Cargo or Python.
+- **Natural-language search** — describe what you want to do instead of memorizing syntax, using a corpus organized by namespace (Git, Docker, Compose, npm, SSH, Python, Linux…).
+- **Hybrid local ranking** — lexical matching and ONNX semantic reranking are fused on your machine to surface relevant commands without sending your query to the cloud.
+- **Bilingual search** — write your request in English, French or a mixed query, without mentally translating a command or its description.
+- **Fast local daemon** — the model stays loaded on `127.0.0.1:51821`, allowing repeated searches to answer in a few hundred milliseconds after the first load on tested hardware, on Ubuntu/Linux and Windows, so you can stay in the work rhythm instead of waiting for a remote request.
+- **Add your own commands** — with `add`, `list` and `remove`, you gradually build a personal corpus; its files remain separate from the built-in corpus and survive updates.
+- **Optional AI assistance** — when no local command matches sufficiently, `everycli ask` can request a proposal from an OpenAI-compatible API and add it to your corpus, so you do not need to repeat a remote lookup for the same need later.
+- **Review before execution** — Sentinel (`everycli plan`) can review a retrieved command and flag risks before you decide whether to run it.
+- **Shell integration** — the interactive picker, `--json`, `--copy` and deterministic `--shell` protocol support human and scriptable workflows without automatic execution.
+- **No development dependencies for end users** — a prebuilt release includes the binaries, model, tokenizer, runtime and corpus; end users do not need Rust, Cargo or Python.
 
 ---
 
-## 🧰 Installation
+## Installation
 
 The simplest path is to run the installer directly from the `main` branch. It downloads the latest release, verifies its integrity and configures the client, daemon, model, runtime, corpus and background startup automatically. Rust, Cargo and Python are not required.
 
-> ⚠️ Use the next corrected release, **v1.2.1 or later**. The public `v1.2.0` release shipped an ONNX Runtime library that is too old for the `ort` crate version used by the daemon; it should not be presented as a working semantic installation.
+> Use the next corrected release, **v1.2.1 or later**. The public `v1.2.0` release shipped an ONNX Runtime library that is too old for the `ort` crate version used by the daemon; it should not be presented as a working semantic installation.
 
-### 🐧 Ubuntu/Linux x86_64 — quick install
+### Ubuntu/Linux x86_64 — quick install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/HE11032006/EveryCli/main/install.sh | bash
@@ -85,7 +85,7 @@ everycli search "how to undo my last commit"
 
 If `everycli` is not recognized yet, open a new terminal. The first start may take longer while the daemon loads the model and computes corpus embeddings; later searches benefit from the warm daemon and disk cache.
 
-### 🪟 Windows x86_64 — quick install
+### Windows x86_64 — quick install
 
 In **PowerShell**, run:
 
@@ -95,7 +95,7 @@ irm https://raw.githubusercontent.com/HE11032006/EveryCli/main/install.ps1 | iex
 
 The installer asks for the language, downloads the release, verifies its integrity and configures EveryCli in your user profile. The first path can be somewhat slow, especially during the download and first model load. Open a new terminal if needed for the `everycli` command to become available.
 
-### 📦 Install from a downloaded archive
+### Install from a downloaded archive
 
 To inspect files before installation, download the matching archive from **[GitHub Releases](https://github.com/HE11032006/EveryCli/releases)**, extract it and run the installer without arguments from the extracted folder.
 
@@ -119,15 +119,15 @@ cd .\everycli-windows-x86_64
 
 The complete archive contains the client, daemon, `model.onnx`, `tokenizer.json`, the native ONNX Runtime library and the built-in corpus. To uninstall, use `./uninstall.sh` on Linux or `./uninstall.ps1` on Windows; personal data is preserved by default.
 
-### 🍎 macOS
+### macOS
 
 macOS is **compiled and tested by CI**, but no installable macOS archive is published yet — the native runtime and installer still need end-to-end validation.
 
-📖 **Full guide:** prerequisites, one-command installation, archive installation, checksum verification, uninstall and troubleshooting → **[docs/tutorial_installation.md](docs/tutorial_installation.md)**.
+**Full guide:** prerequisites, one-command installation, archive installation, checksum verification, uninstall and troubleshooting → **[docs/tutorial_installation.md](docs/tutorial_installation.md)**.
 
 ---
 
-## ⌨️ Daily usage
+## Daily usage
 
 The most useful everyday workflow is the interactive path:
 
@@ -135,7 +135,7 @@ The most useful everyday workflow is the interactive path:
 everycli search "how to undo my last commit" --top 2 -i
 ```
 
-> ⭐ **Recommended workflow.** `--top 2` limits the display to the two most relevant candidates and `-i` opens the interactive picker. After choosing, EveryCli shows the selected command instead of making you scan a longer result list. On **Windows**, the selected command is copied automatically to the clipboard, so you can paste it immediately with `Ctrl+V`. On **Linux**, automatic copying from the interactive workflow is not implemented yet; it is planned for a future update.
+> **Recommended workflow.** `--top 2` limits the display to the two most relevant candidates and `-i` opens the interactive picker. After choosing, EveryCli shows the selected command instead of making you scan a longer result list. On **Windows**, the selected command is copied automatically to the clipboard, so you can paste it immediately with `Ctrl+V`. On **Linux**, automatic copying from the interactive workflow is not implemented yet; it is planned for a future update.
 
 The simple form remains available:
 
@@ -168,7 +168,7 @@ This turns a command found once into a reusable local shortcut. Personal command
 
 ---
 
-## 🛰️ `everycli ask` & 🛡️ Sentinel
+## `everycli ask` & Sentinel
 
 `search` is the main **local** path — corpus + Rust daemon, no API key. Two optional companions exist:
 
@@ -185,7 +185,7 @@ everycli ask "compress the current directory"
 
 The key may also come from `EVERYCLI_API_KEY`. Known prefixes are auto-detected, or set a provider explicitly (`everycli config set provider openai`, plus `api_url` / `api_model` for OpenAI-compatible endpoints). Without a key, `ask` reports a config error while `search` keeps working offline.
 
-## 🎛️ Configuration
+## Configuration
 
 EveryCli is driven by a handful of environment variables and a `~/.everycli/config.toml` file. The essentials:
 
@@ -200,11 +200,11 @@ EveryCli is driven by a handful of environment variables and a `~/.everycli/conf
 
 Installers replace the dev defaults with absolute paths. A corpus entry is a YAML record with `id`, `description`, `tags`, per-platform `commands`, `explanation` and an optional `warning`.
 
-📖 **Full reference:** every variable, data paths, corpus schema and the JSON daemon protocol → **[docs/reference_config.md](docs/reference_config.md)**.
+**Full reference:** every variable, data paths, corpus schema and the JSON daemon protocol → **[docs/reference_config.md](docs/reference_config.md)**.
 
 ---
 
-## 🐚 Shell integration
+## Shell integration
 
 EveryCli separates the human interface from the wrapper protocol so a command is never executed by surprise. The `--shell` (`-s`) mode prints **only** the resolved command to `stdout` (no trailing newline), sends diagnostics to `stderr`, and does **not** confirm or run anything — ideal for Bash/Zsh/PowerShell wrappers that place the command in an editable buffer.
 
@@ -214,9 +214,9 @@ everycli search "undo my last commit" --shell
 
 To stay deterministic, `--shell` does not combine with `-i`, `--run`, `--copy`, `--error` or `--top` > 1.
 
-📖 **Full guide:** interactive mode, Bash/Zsh/PowerShell wrappers, execution-safety rules → **[docs/shell_integration.md](docs/shell_integration.md)**.
+**Full guide:** interactive mode, Bash/Zsh/PowerShell wrappers, execution-safety rules → **[docs/shell_integration.md](docs/shell_integration.md)**.
 
-## ⚗️ Build & tests
+## Build & tests
 
 For a prebuilt release you don't need this — it targets developers building a local bundle.
 
@@ -233,9 +233,9 @@ cargo test -p everycli-daemon
 
 The production ONNX artifact lives in [`Michelhe/everycli-minilm-ft-boosted-onnx`](https://huggingface.co/Michelhe/everycli-minilm-ft-boosted-onnx); CI pins a revision and verifies SHA-256 checksums. The `ort 2.0.0-rc.13` crate requires a native **ONNX Runtime 1.27.x+** library (the workflow pins 1.27.0).
 
-📖 **Full guide:** ONNX assets, native runtime, local staging, CI/release flow → **[docs/how_to_build.md](docs/how_to_build.md)**.
+**Full guide:** ONNX assets, native runtime, local staging, CI/release flow → **[docs/how_to_build.md](docs/how_to_build.md)**.
 
-## 📐 Benchmarks & validation
+## Benchmarks & validation
 
 Measurements are development observations, not universal guarantees. On the bilingual `eval/confusion_set.yaml` set the recorded ranking result was **58/66 queries (87.9%)**. An indicative Windows latency baseline: **~383 ms** for a full daemon search vs **~33 ms** for the local lexical fallback (a cold first load is much slower).
 
@@ -244,26 +244,26 @@ python tools/evaluate_confusion.py                 # hybrid path
 python tools/evaluate_confusion.py --matcher lexical  # lexical only
 ```
 
-📖 **Full guide:** measurement rules, bundle validation, CI checks, regression reports → **[docs/benchmarking.md](docs/benchmarking.md)**.
+**Full guide:** measurement rules, bundle validation, CI checks, regression reports → **[docs/benchmarking.md](docs/benchmarking.md)**.
 
 ---
 
-## 🗺️ Status & roadmap
+## Status & roadmap
 
 | Area | Verified status |
 |---|---|
-| Rust client, Rust daemon and hybrid search | ✔️ Available |
-| Distributable `model.onnx` and tokenizer | ✔️ In validated CI bundles |
-| Windows install from a complete bundle | ✔️ Verified end to end |
-| Linux install from a complete bundle | ✔️ Verified under WSL (service, search, uninstall) |
-| Ubuntu & Windows CI | ✔️ Complete bundles with model checksums |
-| macOS | 🔧 CI build/tests only; no installer or public archive yet |
-| Model quantization | 🔭 To explore (current model is large float32) |
-| ANN index for very large corpora | 🔭 To explore |
+| Rust client, Rust daemon and hybrid search | Available |
+| Distributable `model.onnx` and tokenizer | In validated CI bundles |
+| Windows install from a complete bundle | Verified end to end |
+| Linux install from a complete bundle | Verified under WSL (service, search, uninstall) |
+| Ubuntu & Windows CI | Complete bundles with model checksums |
+| macOS | CI build/tests only; no installer or public archive yet |
+| Model quantization | To explore (current model is large float32) |
+| ANN index for very large corpora | To explore |
 
 See **[CHANGELOG.md](CHANGELOG.md)** for factual change history and measurements.
 
-## 🗂️ Documentation
+## Documentation
 
 | Document | Audience | Scope |
 |---|---|---|
@@ -277,7 +277,7 @@ See **[CHANGELOG.md](CHANGELOG.md)** for factual change history and measurements
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contributors | Setup, tests, contribution rules |
 | [CHANGELOG.md](CHANGELOG.md) | Technical readers | Factual change history |
 
-## 🗄️ Repository structure
+## Repository structure
 
 ```text
 EveryCli/
@@ -295,14 +295,14 @@ EveryCli/
 └── .github/workflows/build.yml # Tests, builds and CI bundles
 ```
 
-## 📬 Contact & support
+## Contact & support
 
 | Resource | Link |
 |---|---|
-| **Website** |  |
-| **Support** |  |
+| **Website** | |
+| **Support** | |
 
-## 📜 License
+## License
 
 Code is released under the **MIT License**; documentation under a **Creative Commons** license. See [LICENSE.md](LICENSE.md).
 
