@@ -10,9 +10,7 @@ export default function Page() {
   return (
     <div className="min-h-screen bg-transparent">
       <Navbar />
-      <div className="hero-surface">
-        <HeroSection />
-      </div>
+      <HeroSection />
       <main className="bg-transparent">
         <WhyItExists />
         <FeatureGrid />

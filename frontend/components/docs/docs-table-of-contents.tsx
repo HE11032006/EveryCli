@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
+import { useChrome, useLocale } from "@/components/locale-provider"
 
 type Heading = { id: string; label: string }
 
 export function DocsTableOfContents() {
   const pathname = usePathname()
+  const locale = useLocale()
+  const t = useChrome()
   const [headings, setHeadings] = useState<Heading[]>([])
 
   useEffect(() => {
@@ -18,18 +21,22 @@ export function DocsTableOfContents() {
     }
 
     const frame = window.requestAnimationFrame(updateHeadings)
-    return () => window.cancelAnimationFrame(frame)
-  }, [pathname])
+    const timer = window.setTimeout(updateHeadings, 80)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
+    }
+  }, [pathname, locale])
 
   if (headings.length === 0) return null
 
   return (
-    <aside className="hidden w-56 shrink-0 border-l border-white/10 px-6 py-9 xl:block">
-      <div className="sticky top-24">
-        <p className="text-sm font-semibold text-white">On this page</p>
-        <nav className="mt-4 flex flex-col gap-3" aria-label="On this page">
+    <aside className="hidden w-56 shrink-0 px-6 py-10 xl:block">
+      <div className="sticky top-10">
+        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#A6A3A0]">{t.onThisPage}</p>
+        <nav className="mt-4 flex flex-col gap-3" aria-label={t.onThisPage}>
           {headings.map((heading) => (
-            <a key={heading.id} href={`#${heading.id}`} className="text-xs text-white/45 transition-colors hover:text-[#ff7566]">
+            <a key={heading.id} href={`#${heading.id}`} className="text-[14px] text-[#A6A3A0] transition-colors hover:text-[#F5F3F2]">
               {heading.label}
             </a>
           ))}

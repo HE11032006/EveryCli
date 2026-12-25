@@ -1,10 +1,14 @@
+"use client"
+
 import { DocPage } from "@/components/docs/doc-page"
+import { useLocale } from "@/components/locale-provider"
 import { DocH2, DocP, DocList, DocNote, DocCode } from "@/components/docs/doc-content"
 import { CodeBlock } from "@/components/code-block"
 
 export default function SentinelPage() {
+  const fr = useLocale() === "fr"
   return (
-    <DocPage eyebrow="002 // GUIDES" title="SENTINEL PLANNER" description="Turn a task into a reviewable, corpus-grounded plan before you paste a command into a terminal." href="/docs/guides/sentinel">
+    <DocPage eyebrow="Guides" title={fr ? "Planificateur Sentinel" : "Sentinel planner"} description={fr ? "Transformez une tâche en plan relisible, ancré dans le corpus, avant de coller une commande dans le terminal." : "Turn a task into a reviewable, corpus-grounded plan before you paste a command into a terminal."} href="/docs/guides/sentinel">
       <DocH2>What Sentinel returns</DocH2>
       <DocP><DocCode>everycli plan</DocCode> retrieves candidates from the existing local corpus and produces a plan you can inspect.</DocP>
       <DocList items={["The selected command from the curated corpus.", "A deterministic risk level: low, medium, or high.", "Preflight checks and a confirmation requirement where applicable.", "A guarantee that planning never runs a shell command."]} />

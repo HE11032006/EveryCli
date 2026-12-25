@@ -1,9 +1,13 @@
+"use client"
+
 import { DocPage } from "@/components/docs/doc-page"
+import { useLocale } from "@/components/locale-provider"
 import { DocH2, DocP, DocList, DocCode } from "@/components/docs/doc-content"
 
 export default function HowItWorksPage() {
+  const fr = useLocale() === "fr"
   return (
-    <DocPage eyebrow="002 // GUIDES" title="HOW IT WORKS" description="EveryCli combines local lexical and semantic retrieval, served by a Rust daemon that keeps the model ready in memory." href="/docs/guides/project-structure">
+    <DocPage eyebrow={fr ? "Guides" : "Guides"} title={fr ? "Comment ça marche" : "How it works"} description={fr ? "EveryCli combine recherche lexicale et sémantique locales, servies par un daemon Rust qui garde le modèle en mémoire." : "EveryCli combines local lexical and semantic retrieval, served by a Rust daemon that keeps the model ready in memory."} href="/docs/guides/project-structure">
       <DocH2>The local daemon</DocH2>
       <DocP>Loading the semantic model for every request would add unnecessary startup time and CPU work. EveryCli keeps it loaded in a local background daemon (a native Rust binary, installed as a Windows service or a <DocCode>systemd --user</DocCode> service on Linux) and communicates through a local TCP socket.</DocP>
       <DocList items={["The daemon keeps the ONNX Runtime session and model loaded in memory.", "The client sends the query and displays the result.", "Measured warm-search latency: single-digit milliseconds of inference, ~130-210ms end-to-end from the client."]} />

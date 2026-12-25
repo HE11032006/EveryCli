@@ -1,20 +1,24 @@
+"use client"
+
 import { DocPage } from "@/components/docs/doc-page"
+import { useLocale } from "@/components/locale-provider"
 import { DocH2, DocP, DocList, DocNote } from "@/components/docs/doc-content"
 import { CodeBlock } from "@/components/code-block"
 
 export default function BuildFromSourcePage() {
+  const fr = useLocale() === "fr"
   return (
     <DocPage
-      eyebrow="002 // GUIDES"
-      title="BUILD FROM SOURCE"
-      description="Set up a development environment, compile the Rust binaries, and stage a local bundle. End users should follow the release installation guide instead."
+      eyebrow="Guides"
+      title={fr ? "Compiler depuis les sources" : "Build from source"}
+      description={fr ? "Préparez un environnement de développement, compilez les binaires Rust, et assemblez un bundle local. Les utilisateurs finaux doivent suivre le guide d’installation de la release." : "Set up a development environment, compile the Rust binaries, and stage a local bundle. End users should follow the release installation guide instead."}
       href="/docs/guides/deploying"
     >
       <DocH2>Prerequisites</DocH2>
       <DocList
         items={[
           "Rust toolchain (stable, via rustup.rs).",
-          "ONNX Runtime shared library — download the zip for your platform from the microsoft/onnxruntime GitHub releases and unzip it next to the binary (or set ONNXRUNTIME_LIB_PATH).",
+          "ONNX Runtime shared library : download the zip for your platform from the microsoft/onnxruntime GitHub releases and unzip it next to the binary (or set ONNXRUNTIME_LIB_PATH).",
           "Git.",
         ]}
       />

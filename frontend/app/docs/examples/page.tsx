@@ -1,13 +1,17 @@
+"use client"
+
 import { DocPage } from "@/components/docs/doc-page"
+import { useLocale } from "@/components/locale-provider"
 import { DocH2, DocP, DocCode } from "@/components/docs/doc-content"
 import { CodeBlock } from "@/components/code-block"
 
 export default function ExamplesPage() {
+  const fr = useLocale() === "fr"
   return (
     <DocPage
-      eyebrow="004 // EXAMPLES"
-      title="COMMON WORKFLOWS"
-      description="Real EveryCli workflows for command discovery, safer planning, corpus customisation, and shell integration."
+      eyebrow={fr ? "Exemples" : "Examples"}
+      title={fr ? "Workflows courants" : "Common workflows"}
+      description={fr ? "Workflows EveryCli pour découvrir une commande, planifier plus sûrement, personnaliser le corpus, et intégrer le shell." : "Real EveryCli workflows for command discovery, safer planning, corpus customisation, and shell integration."}
       href="/docs/examples"
     >
       <DocH2>Find a Git command</DocH2>
@@ -37,7 +41,7 @@ export default function ExamplesPage() {
       <CodeBlock code={"everycli add"} label="bash" shell />
 
       <DocH2>Plan before a risky action</DocH2>
-      <DocP>Sentinel returns risk level and preflight checks — it never runs anything automatically.</DocP>
+      <DocP>Sentinel returns risk level and preflight checks : it never runs anything automatically.</DocP>
       <CodeBlock code={'everycli plan "remove unused Docker images safely"'} label="bash" shell />
 
       <DocH2>Ask an LLM and save to corpus</DocH2>

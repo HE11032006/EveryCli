@@ -1,23 +1,42 @@
-import { site } from "@/lib/site"
+"use client"
 
-const licenseUrl = `${site.github}/blob/main/LICENSE.md`
+import Link from "next/link"
+import { site } from "@/lib/site"
+import { useChrome } from "@/components/locale-provider"
+import { BrandMark } from "@/components/brand-mark"
 
 export function Footer() {
+  const t = useChrome()
+
   return (
-    <footer className="border-t border-white/10 px-6 py-12 lg:px-12 lg:py-16">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="font-medium text-white/90">EveryCli</p>
-          <p className="mt-2">
-            Built by <span className="text-white/80">Euloge</span> &amp; <span className="text-white/80">Karmel</span>
-          </p>
+    <footer className="bg-[#0B0B0D] pt-16">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 px-6 pb-12 md:grid-cols-12">
+        <div className="flex flex-col gap-4 md:col-span-5">
+          <Link href="/" className="flex items-center gap-2.5">
+            <BrandMark className="h-7 w-7 shrink-0" />
+            <span className="font-headline text-[22px] font-semibold tracking-tight text-[#EDE9E7]">EveryCli</span>
+          </Link>
+          <p className="max-w-xs text-[16px] leading-6 text-[#A6A3A0]">{t.footerBlurb}</p>
         </div>
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm">
-          <a href={site.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">GitHub</a>
-          <a href={licenseUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">MIT License</a>
-          <span title="Privacy policy coming soon" className="cursor-default text-white/60">Privacy</span>
-          <span title="Terms coming soon" className="cursor-default text-white/60">Terms</span>
-        </nav>
+        <div className="grid grid-cols-2 gap-8 md:col-span-7">
+          <div className="flex flex-col gap-2">
+            <h3 className="text-[16px] font-medium text-[#EDE9E7]">{t.footerOnPage}</h3>
+            <Link href="/#see-it-work" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">{t.navDemo}</Link>
+            <Link href="/#how-it-compares" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">{t.navCompare}</Link>
+            <Link href="/#what-you-get" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">{t.navWhat}</Link>
+            <Link href="/#get-everycli" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">{t.footerGet}</Link>
+          </div>
+          <div className="flex flex-col gap-2">
+            <h3 className="text-[16px] font-medium text-[#EDE9E7]">{t.footerResources}</h3>
+            <Link href="/docs" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">{t.docs}</Link>
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">GitHub</a>
+            <a href={site.releases} target="_blank" rel="noopener noreferrer" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">Releases</a>
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-6 pb-8 text-[#A6A3A0] sm:flex-row">
+        <span className="text-[16px]">{t.footerCopyright}</span>
+        <span className="text-[16px]">{t.footerFree}</span>
       </div>
     </footer>
   )

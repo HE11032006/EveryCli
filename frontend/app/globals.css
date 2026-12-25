@@ -54,49 +54,16 @@
   }
   body {
     @apply bg-background text-foreground;
-    background: #0a0908;
+    background: #0B0B0D;
+    font-family: Geist, ui-sans-serif, system-ui, sans-serif;
   }
-  body::before {
-    position: fixed;
-    z-index: 50;
-    inset: 0;
-    pointer-events: none;
-    content: "";
-    opacity: 0.09;
-    mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
+  .font-headline {
+    font-family: "Space Grotesk", ui-sans-serif, sans-serif;
   }
 }
 
-.hero-surface {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
-}
-
-.hero-surface::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  opacity: 0.8;
-  background-image:
-    linear-gradient(to right, rgba(148, 128, 117, 0.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 128, 117, 0.15) 1px, transparent 1px);
-  background-size: 14px 24px;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-}
-
-.hero-surface::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  background: radial-gradient(circle 700px at 82% 8%, rgba(240, 82, 67, 0.055), transparent 72%);
+.hero-bottom-fade {
+  background: linear-gradient(to bottom, rgba(10, 9, 8, 0) 0%, rgba(10, 9, 8, 0.72) 58%, #0a0908 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,12 +1,16 @@
+"use client"
+
 import { DocPage } from "@/components/docs/doc-page"
+import { useLocale } from "@/components/locale-provider"
 import { DocH2, DocP, DocTable, DocCode } from "@/components/docs/doc-content"
 
 export default function ConfigReferencePage() {
+  const fr = useLocale() === "fr"
   return (
     <DocPage
-      eyebrow="003 // REFERENCE"
-      title="ENVIRONMENT CONFIGURATION"
-      description="Configuration available through environment variables and the local YAML command corpus."
+      eyebrow={fr ? "Référence" : "Reference"}
+      title={fr ? "Configuration d’environnement" : "Environment configuration"}
+      description={fr ? "Configuration via variables d’environnement et le corpus YAML local." : "Configuration available through environment variables and the local YAML command corpus."}
       href="/docs/reference/config"
     >
       <DocH2>Environment variables</DocH2>

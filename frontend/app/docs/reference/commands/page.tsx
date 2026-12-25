@@ -1,13 +1,17 @@
+"use client"
+
 import { DocPage } from "@/components/docs/doc-page"
+import { useLocale } from "@/components/locale-provider"
 import { DocH2, DocP, DocTable, DocCode, DocNote } from "@/components/docs/doc-content"
 import { CodeBlock } from "@/components/code-block"
 
 export default function CommandsReferencePage() {
+  const fr = useLocale() === "fr"
   return (
     <DocPage
-      eyebrow="003 // REFERENCE"
-      title="CLI COMMANDS"
-      description="The full EveryCli command surface: search, safe planning, corpus management, and daemon control."
+      eyebrow={fr ? "Référence" : "Reference"}
+      title={fr ? "Commandes CLI" : "CLI commands"}
+      description={fr ? "Toute la surface EveryCli : recherche, planification sûre, corpus, et contrôle du daemon." : "The full EveryCli command surface: search, safe planning, corpus management, and daemon control."}
       href="/docs/reference/commands"
     >
       <DocH2>Commands</DocH2>
