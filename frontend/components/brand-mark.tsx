@@ -1,7 +1,7 @@
 export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <img
-      src="/icon.png?v=gear2"
+      src="/icon.png"
       alt="EveryCli"
       className={`object-contain ${className}`}
       width={40}

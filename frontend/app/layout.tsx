@@ -10,11 +10,8 @@ export const metadata: Metadata = {
   creator: 'EveryCli',
   publisher: 'EveryCli',
   icons: {
-    icon: [
-      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icon.png', type: 'image/png' },
-    ],
-    shortcut: '/favicon-32.png',
+    icon: [{ url: '/icon.png', type: 'image/png' }],
+    shortcut: '/icon.png',
     apple: '/icon.png',
   },
   openGraph: {
