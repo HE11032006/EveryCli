@@ -1,0 +1,1319 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EveryCli — Local, bilingual natural-language CLI assistant in Rust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="599f457f46b7dd83===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0284C7',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#BA1A1A',
+        'light-primary': '#141413',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1C1A',
+        'light-on-primary-container': '#F4F0EF',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7F2FF',
+        'light-on-secondary-container': '#003351',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#1C1B1B',
+        'light-surface': '#FAF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F0',
+        'light-surface-container': '#EFECE6',
+        'light-surface-container-high': '#E8E5DF',
+        'light-surface-container-highest': '#E1DDD6',
+        'light-on-surface': '#1C1B1B',
+        'light-on-surface-variant': '#5D5F59',
+        'light-outline': '#767872',
+        'light-outline-variant': '#E3E2DC',
+        'light-inverse-surface': '#1C1B1B',
+        'light-inverse-on-surface': '#FAF9F6',
+        'dark-primary': '#E5E2E1',
+        'dark-on-primary': '#141413',
+        'dark-primary-container': '#2B2A29',
+        'dark-on-primary-container': '#F4F0EF',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-background': '#141313',
+        'dark-on-background': '#E5E2E1',
+        'dark-surface': '#141313',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1C1B1B',
+        'dark-surface-container': '#201F1F',
+        'dark-surface-container-high': '#2B2A29',
+        'dark-surface-container-highest': '#353434',
+        'dark-on-surface': '#E5E2E1',
+        'dark-on-surface-variant': '#C7C7C0',
+        'dark-outline': '#90918B',
+        'dark-outline-variant': '#353434',
+        'dark-inverse-surface': '#E5E2E1',
+        'dark-inverse-on-surface': '#141313',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details summary::-webkit-details-marker { display: none; }
+    .hero-raycast-bg {
+      background-color: #0B0B0D;
+    }
+    .hero-bottom-fade {
+      background: linear-gradient(to bottom, rgba(11, 11, 13, 0) 0%, rgba(11, 11, 13, 0.72) 58%, #0B0B0D 100%);
+    }
+    .marquee-section-bg {
+      background-color: #0B0B0D;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 48s linear 1.5s infinite;
+    }
+    .marquee-viewport {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+      }
+    }
+    .cta-red-glow-bg {
+      position: relative;
+      overflow: hidden;
+      background-color: #0B0B0D;
+      background-image:
+        radial-gradient(ellipse 75% 65% at 50% 108%, rgba(214, 72, 68, 0.55) 0%, rgba(140, 32, 36, 0.42) 38%, rgba(62, 16, 20, 0.25) 68%, rgba(11, 11, 13, 0) 100%),
+        linear-gradient(to bottom, #0B0B0D 0%, #14090B 52%, #3B1216 84%, #5C1D22 100%);
+    }
+    .cta-red-glow-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Floating Sticky Navigation -->
+    <div class="fixed top-4 inset-x-0 z-50 px-gutter-md lg:px-gutter-lg pointer-events-none">
+      <header class="max-w-4xl mx-auto bg-light-primary-container/90 backdrop-blur-md border border-light-on-primary/15 rounded-full px-gutter-md py-2 shadow-lg pointer-events-auto flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="#" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-full pr-2">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="7" fill="#18181B" stroke="rgba(255,255,255,0.16)" stroke-width="1.25"></rect>
+            <path d="M7.5 9.5L12 14L7.5 18.5" stroke="#FAF9F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path>
+            <line x1="14.5" y1="9.5" x2="20.5" y2="9.5" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"></line>
+            <line x1="14.5" y1="14" x2="18.5" y2="14" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"></line>
+            <line x1="14.5" y1="18.5" x2="20.5" y2="18.5" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"></line>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary tracking-tight">EveryCli</span>
+        </a>
+
+        <!-- Desktop Center Nav -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+          <a href="#see-it-work" class="px-3 py-1.5 rounded-full text-light-on-primary-container/80 hover:text-light-on-primary hover:bg-light-on-primary/10 transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Demo</span>
+          </a>
+          <a href="#how-it-compares" class="px-3 py-1.5 rounded-full text-light-on-primary-container/80 hover:text-light-on-primary hover:bg-light-on-primary/10 transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Compare</span>
+          </a>
+          <a href="#what-you-get" class="px-3 py-1.5 rounded-full text-light-on-primary-container/80 hover:text-light-on-primary hover:bg-light-on-primary/10 transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">What you get</span>
+          </a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="https://github.com/HE11032006/EveryCli#readme" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-light-on-primary-container/85 hover:text-light-on-primary hover:bg-light-on-primary/10 transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Docs</span>
+          </a>
+
+          <a href="https://github.com/HE11032006/EveryCli" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-on-primary/15 bg-light-on-primary/5 text-light-on-primary-container/90 hover:text-light-on-primary hover:bg-light-on-primary/15 transition-colors duration-state-change" aria-label="EveryCli GitHub repository">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md">GitHub</span>
+          </a>
+
+          <!-- Mobile Nav Toggle -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-light-on-primary/20 bg-light-primary-container text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden max-w-4xl mx-auto mt-2 bg-light-primary-container border border-light-on-primary/15 rounded-xl shadow-lg p-gutter-md pointer-events-auto flex flex-col gap-2">
+        <a href="#see-it-work" class="px-3 py-2 rounded-lg hover:bg-light-on-primary/10 font-label text-label-lg text-light-on-primary">Demo</a>
+        <a href="#how-it-compares" class="px-3 py-2 rounded-lg hover:bg-light-on-primary/10 font-label text-label-lg text-light-on-primary">Compare</a>
+        <a href="#what-you-get" class="px-3 py-2 rounded-lg hover:bg-light-on-primary/10 font-label text-label-lg text-light-on-primary">What you get</a>
+        <a href="https://github.com/HE11032006/EveryCli#readme" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-light-on-primary/10 font-label text-label-lg text-light-on-primary">Docs</a>
+        <a href="https://github.com/HE11032006/EveryCli" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg hover:bg-light-on-primary/10 font-label text-label-lg text-light-on-primary">GitHub</a>
+      </div>
+    </div>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section (Flame Paths glowing backdrop + bottom fade to black) -->
+      <section class="relative min-h-[700px] lg:min-h-[780px] flex flex-col items-center justify-center pt-32 pb-24 px-page-margin overflow-hidden hero-raycast-bg text-light-on-primary">
+        <!-- Flame Paths Canvas Backdrop -->
+        <canvas id="flame-paths-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" width="1280" height="780"></canvas>
+        <!-- Subtle top legibility scrim + bottom fade to pure black -->
+        <div class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-light-primary/65 to-transparent pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 h-52 hero-bottom-fade pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-3xl w-full mx-auto text-center flex flex-col items-center gap-gutter-lg pt-4">
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance tracking-tight">
+            Natural-language CLI assistant, local and safe
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container/80 max-w-xl text-pretty">
+            Describe what you need in French or English. EveryCli matches your OS and shell, checks risks with Sentinel, and never runs a command without you.
+          </p>
+
+          <!-- ShipNode-inspired Copyable Terminal Install Box -->
+          <div class="w-full max-w-2xl bg-light-primary-container/90 backdrop-blur-md border border-light-on-primary/15 rounded-2xl p-gutter-md shadow-xl text-left flex flex-col gap-gutter-sm mt-2">
+            <!-- Linux / macOS row -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-light-primary/90 border border-light-on-primary/10 rounded-xl px-3.5 py-2.5">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <span data-design-text-token="label-sm" class="shrink-0 px-2 py-0.5 rounded-md bg-light-on-primary/10 text-light-on-primary-container font-label text-label-sm">Linux / macOS</span>
+                <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary overflow-x-auto whitespace-nowrap">curl -fsSL https://raw.githubusercontent.com/HE11032006/EveryCli/main/install.sh | bash</code>
+              </div>
+              <button type="button" data-copy-command="curl -fsSL https://raw.githubusercontent.com/HE11032006/EveryCli/main/install.sh | bash" aria-label="Copy Linux and macOS install command" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface-container-lowest text-light-primary hover:bg-light-on-primary-container active:scale-95 transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                <span class="material-symbols-outlined text-body-md copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm copy-label">Copy</span>
+              </button>
+            </div>
+
+            <!-- Windows row -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-light-primary/90 border border-light-on-primary/10 rounded-xl px-3.5 py-2.5">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <span data-design-text-token="label-sm" class="shrink-0 px-2 py-0.5 rounded-md bg-light-on-primary/10 text-light-on-primary-container font-label text-label-sm">Windows</span>
+                <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary overflow-x-auto whitespace-nowrap">irm https://raw.githubusercontent.com/HE11032006/EveryCli/main/install.ps1 | iex</code>
+              </div>
+              <button type="button" data-copy-command="irm https://raw.githubusercontent.com/HE11032006/EveryCli/main/install.ps1 | iex" aria-label="Copy Windows install command" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface-container-lowest text-light-primary hover:bg-light-on-primary-container active:scale-95 transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                <span class="material-symbols-outlined text-body-md copy-icon" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm copy-label">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Discreet Secondary CTA -->
+          
+
+          <!-- Announcement Badge / Card -->
+          
+        </div>
+      </section>
+
+      <!-- 2. Built For / Infinite Stack Marquee -->
+      <section class="py-12 px-page-margin marquee-section-bg text-light-on-primary">
+        <div class="max-w-5xl mx-auto flex flex-col items-center gap-gutter-lg">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-on-primary-container/60 text-center">
+            Built for your terminal &amp; stack
+          </p>
+
+          <div class="marquee-viewport relative w-full overflow-hidden py-2" aria-label="Supported shells, languages, and platforms">
+            <div class="marquee-track flex items-center gap-10 sm:gap-12">
+              <!-- Track 1 -->
+              <div class="flex items-center gap-10 sm:gap-12 pr-10 sm:pr-12 shrink-0">
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="18" rx="4" fill="#293138" stroke="#4ADE80" stroke-width="1.5"></rect>
+                    <polyline points="7 9 11 12 7 15" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                    <line x1="12.5" y1="15" x2="16.5" y2="15" stroke="#4ADE80" stroke-width="2" stroke-linecap="round"></line>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">Bash</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <polyline points="5 7 11 12 5 17" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                    <polyline points="12 7 18 12 12 17" stroke="#FB923C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">Zsh</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="3.5" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.5"></rect>
+                    <polyline points="7 9.5 11.5 12 7 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                    <line x1="13" y1="15" x2="17" y2="15" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"></line>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">PowerShell</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5" stroke="#FB7185" stroke-width="2.2"></circle>
+                    <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">Rust</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 5l4 6v8M13 5l-4 6" stroke="#CB171E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M14 13h6M14 17h6" stroke="#64748B" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">YAML</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="6" cy="12" r="2.6" fill="#38BDF8"></circle>
+                    <circle cx="18" cy="6" r="2.6" fill="#0284C7"></circle>
+                    <circle cx="18" cy="18" r="2.6" fill="#38BDF8"></circle>
+                    <line x1="8.4" y1="10.8" x2="15.6" y2="7.2" stroke="#7DD3FC" stroke-width="1.8"></line>
+                    <line x1="8.4" y1="13.2" x2="15.6" y2="16.8" stroke="#7DD3FC" stroke-width="1.8"></line>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">ONNX</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3c-3 0-5 2.4-5 5.5 0 2.1-.9 3.6-1.8 5.2-.7 1.3-.2 2.8 1.1 3.3 1.2.5 2.3.5 3.7.5h4c1.4 0 2.5 0 3.7-.5 1.3-.5 1.8-2 1.1-3.3-.9-1.6-1.8-3.1-1.8-5.2C17 5.4 15 3 12 3z" stroke="#FACC15" stroke-width="1.8" stroke-linejoin="round"></path>
+                    <circle cx="10.2" cy="8.5" r="1" fill="#FACC15"></circle>
+                    <circle cx="13.8" cy="8.5" r="1" fill="#FACC15"></circle>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">Linux</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" stroke="#E2E8F0" stroke-width="1.9"></path>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">macOS</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="3" width="8" height="8" rx="1" fill="#38BDF8"></rect>
+                    <rect x="13" y="3" width="8" height="8" rx="1" fill="#0284C7"></rect>
+                    <rect x="3" y="13" width="8" height="8" rx="1" fill="#0284C7"></rect>
+                    <rect x="13" y="13" width="8" height="8" rx="1" fill="#38BDF8"></rect>
+                  </svg>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md tracking-tight">Windows</span>
+                </div>
+              </div>
+
+              <!-- Track 2 (seamless loop duplicate) -->
+              <div class="flex items-center gap-10 sm:gap-12 pr-10 sm:pr-12 shrink-0" aria-hidden="true">
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="3" width="20" height="18" rx="4" fill="#293138" stroke="#4ADE80" stroke-width="1.5"></rect>
+                    <polyline points="7 9 11 12 7 15" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                    <line x1="12.5" y1="15" x2="16.5" y2="15" stroke="#4ADE80" stroke-width="2" stroke-linecap="round"></line>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">Bash</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <polyline points="5 7 11 12 5 17" stroke="#F97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                    <polyline points="12 7 18 12 12 17" stroke="#FB923C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">Zsh</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="4" width="20" height="16" rx="3.5" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.5"></rect>
+                    <polyline points="7 9.5 11.5 12 7 14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                    <line x1="13" y1="15" x2="17" y2="15" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"></line>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">PowerShell</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="5" stroke="#FB7185" stroke-width="2.2"></circle>
+                    <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">Rust</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 5l4 6v8M13 5l-4 6" stroke="#CB171E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M14 13h6M14 17h6" stroke="#64748B" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">YAML</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <circle cx="6" cy="12" r="2.6" fill="#38BDF8"></circle>
+                    <circle cx="18" cy="6" r="2.6" fill="#0284C7"></circle>
+                    <circle cx="18" cy="18" r="2.6" fill="#38BDF8"></circle>
+                    <line x1="8.4" y1="10.8" x2="15.6" y2="7.2" stroke="#7DD3FC" stroke-width="1.8"></line>
+                    <line x1="8.4" y1="13.2" x2="15.6" y2="16.8" stroke="#7DD3FC" stroke-width="1.8"></line>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">ONNX</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3c-3 0-5 2.4-5 5.5 0 2.1-.9 3.6-1.8 5.2-.7 1.3-.2 2.8 1.1 3.3 1.2.5 2.3.5 3.7.5h4c1.4 0 2.5 0 3.7-.5 1.3-.5 1.8-2 1.1-3.3-.9-1.6-1.8-3.1-1.8-5.2C17 5.4 15 3 12 3z" stroke="#FACC15" stroke-width="1.8" stroke-linejoin="round"></path>
+                    <circle cx="10.2" cy="8.5" r="1" fill="#FACC15"></circle>
+                    <circle cx="13.8" cy="8.5" r="1" fill="#FACC15"></circle>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">Linux</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" stroke="#E2E8F0" stroke-width="1.9"></path>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">macOS</span>
+                </div>
+
+                <div class="group inline-flex items-center gap-4 text-light-on-primary opacity-85 hover:opacity-100 transition-opacity duration-state-change cursor-default">
+                  <svg class="w-5 h-5 shrink-0 group-hover:scale-110 transition-transform duration-state-change" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="1" fill="#38BDF8"></rect>
+                    <rect x="13" y="3" width="8" height="8" rx="1" fill="#0284C7"></rect>
+                    <rect x="3" y="13" width="8" height="8" rx="1" fill="#0284C7"></rect>
+                    <rect x="13" y="13" width="8" height="8" rx="1" fill="#38BDF8"></rect>
+                  </svg>
+                  <span class="font-headline text-title-md tracking-tight">Windows</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. See It Work (Interactive Demo Tabs + Desktop Terminal/App Frame) -->
+      <section id="see-it-work" class="py-section px-page-margin">
+        <div class="max-w-6xl mx-auto flex flex-col items-center gap-gutter-xl">
+          <div class="text-center flex flex-col items-center gap-gutter-md">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">See it work</span>
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Watch it turn plain intent into safe commands
+            </h2>
+          </div>
+
+          <!-- Workflow Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full flex flex-col items-center gap-gutter-lg">
+            <div role="tablist" aria-label="EveryCli workflows" class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <button role="tab" type="button" data-demo-tab="ask" aria-selected="true" class="demo-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Bilingual FR/EN</span>
+              </button>
+              <button role="tab" type="button" data-demo-tab="sentinel" aria-selected="false" class="demo-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Sentinel risk check</span>
+              </button>
+              <button role="tab" type="button" data-demo-tab="corpus" aria-selected="false" class="demo-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">YAML + ONNX search</span>
+              </button>
+              <button role="tab" type="button" data-demo-tab="personal" aria-selected="false" class="demo-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Personal commands</span>
+              </button>
+              <button role="tab" type="button" data-demo-tab="script" aria-selected="false" class="demo-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Shell &amp; scripts</span>
+              </button>
+              <button role="tab" type="button" data-demo-tab="ai" aria-selected="false" class="demo-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Optional AI fallback</span>
+              </button>
+            </div>
+
+            <!-- Two-Column Showcase: Desktop App Window + 3-Step Guide -->
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start pt-2">
+              <!-- Left: Embedded EveryCli Workspace Frame -->
+              <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl shadow-lg overflow-hidden">
+                  <!-- Window Chrome -->
+                  <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md py-2.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">everycli — localhost daemon</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                      <span class="w-1.5 h-1.5 rounded-full bg-light-secondary"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Local Rust</span>
+                    </span>
+                  </div>
+
+                  <!-- App 3-Pane Layout -->
+                  <div class="grid grid-cols-1 md:grid-cols-12 min-h-[420px]">
+                    <!-- App Left Sidebar -->
+                    <aside class="md:col-span-3 bg-light-surface-container-low border-b md:border-b-0 md:border-r border-light-outline-variant p-3 flex flex-col justify-between gap-4">
+                      <div class="flex flex-col gap-3">
+                        <div class="flex items-center justify-between px-1">
+                          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface">EveryCli</span>
+                          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">terminal</span>
+                        </div>
+                        <button type="button" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors">
+                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">New query</span>
+                        </button>
+                        <div class="flex flex-col gap-1 text-light-on-surface-variant">
+                          <div class="flex items-center gap-2 px-2 py-1 rounded-md hover:bg-light-surface-container">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">search</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm">Queries</span>
+                          </div>
+                          <div class="flex items-center gap-2 px-2 py-1 rounded-md hover:bg-light-surface-container">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bookmark</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm">Personal</span>
+                          </div>
+                          <div class="flex items-center gap-2 px-2 py-1 rounded-md hover:bg-light-surface-container">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">shield</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sentinel</span>
+                          </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-1.5">
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-1">Context</span>
+                          <div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                            <span class="material-symbols-outlined text-body-sm text-light-secondary" aria-hidden="true">computer</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">Linux · zsh</span>
+                          </div>
+                          <div class="flex items-center gap-1.5 px-2 py-1 rounded-md text-light-on-surface-variant">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">description</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">corpus_fr_en.yaml</span>
+                          </div>
+                          <div class="flex items-center gap-1.5 px-2 py-1 rounded-md text-light-on-surface-variant">
+                            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">description</span>
+                            <span data-design-text-token="label-sm" class="font-label text-label-sm truncate">personal.yaml</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="px-1 flex items-center gap-1.5 text-light-on-surface-variant">
+                        <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">ONNX (local)</span>
+                      </div>
+                    </aside>
+
+                    <!-- App Center Query & Review Workspace -->
+                    <div class="md:col-span-6 p-gutter-md flex flex-col justify-between gap-4 bg-light-surface-container-lowest">
+                      <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                        <span id="demo-chat-header" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">everycli — review mode</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Never auto-runs</span>
+                      </div>
+
+                      <!-- Dynamic Demo Content Area -->
+                      <div id="demo-app-body" class="flex-1 flex flex-col gap-3 justify-center">
+                        <div class="self-end max-w-xs bg-light-surface-container-low border border-light-outline-variant rounded-xl px-3.5 py-2.5">
+                          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">trouve les fichiers modifiés aujourd&#39;hui dans src/</p>
+                        </div>
+                        <div class="border border-light-outline-variant rounded-xl p-3 bg-light-surface-container-low flex flex-col gap-2">
+                          <div class="flex items-center justify-between">
+                            <span class="font-label text-label-sm text-light-on-surface">Matched command (Linux / zsh)</span>
+                            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Sentinel: Safe</span>
+                          </div>
+                          <code class="font-mono text-mono-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-2.5 py-2 text-light-on-surface block">find src/ -type f -mtime 0</code>
+                          <p class="font-body text-body-sm text-light-on-surface-variant">Lists regular files in <span class="font-mono text-mono-sm">src/</span> modified in the last 24 hours. Ready to copy or confirm.</p>
+                        </div>
+                      </div>
+
+                      <!-- CLI Prompt Input Bar -->
+                      <div class="border border-light-outline-variant rounded-xl p-2.5 bg-light-surface-container-low flex flex-col gap-2">
+                        <input id="demo-prompt-input" type="text" placeholder="Describe a command in French or English..." class="w-full bg-transparent border-0 p-0 text-body-sm font-body text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                        <div class="flex items-center justify-between">
+                          <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface">Lexical + ONNX</span>
+                            <span class="px-2 py-0.5 rounded-full font-label text-label-sm text-light-on-surface-variant">AI fallback</span>
+                          </div>
+                          <button type="button" id="demo-ask-btn" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-90">
+                            <span data-design-text-token="label-sm">Resolve</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- App Right Inspection Panel -->
+                    <aside class="md:col-span-3 bg-light-surface-container-low border-t md:border-t-0 md:border-l border-light-outline-variant p-3 flex flex-col gap-3">
+                      <div class="flex items-center justify-between">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pipeline</span>
+                        <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">tune</span>
+                      </div>
+                      <div class="grid grid-cols-2 gap-1.5">
+                        <div class="p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center gap-1 text-center">
+                          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">translate</span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">FR / EN</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center gap-1 text-center">
+                          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">devices</span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">OS Detect</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center gap-1 text-center">
+                          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">shield</span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Sentinel</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center gap-1 text-center">
+                          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">data_object</span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">YAML</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center gap-1 text-center">
+                          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">neurology</span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">ONNX</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center gap-1 text-center">
+                          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">code</span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm">Script</span>
+                        </div>
+                      </div>
+                      <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-1.5">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Safety Guarantee</span>
+                        <p id="demo-studio-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                          Commands are presented for review and never executed automatically.
+                        </p>
+                      </div>
+                    </aside>
+                  </div>
+                </div>
+                <p id="demo-video-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Interactive preview — click any tab above or type a query in the prompt bar.
+                </p>
+              </div>
+
+              <!-- Right: 3-Step Guide -->
+              <div class="lg:col-span-4 flex flex-col gap-gutter-lg pt-2">
+                <h3 id="demo-guide-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+                  Ask in French or English, get the exact command
+                </h3>
+                <ol id="demo-guide-steps" class="flex flex-col gap-gutter-md">
+                  <li class="flex items-start gap-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary shrink-0 mt-0.5 font-label text-label-sm">1</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Describe your goal in plain French or English directly in your terminal.</p>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary shrink-0 mt-0.5 font-label text-label-sm">2</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">EveryCli detects your OS and shell, then searches the YAML corpus with lexical + ONNX reranking.</p>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary shrink-0 mt-0.5 font-label text-label-sm">3</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Review the command and its Sentinel safety badge before copying or running it.</p>
+                  </li>
+                </ol>
+                <div>
+                  <a href="#how-it-works" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface hover:text-light-secondary transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Explore the Rust architecture</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom CTAs -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-2">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" data-open-download type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Install EveryCli</span>
+            </button>
+            <a data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="https://github.com/HE11032006/EveryCli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View on GitHub</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Who It's For -->
+      
+
+      <!-- 5. How It Works -->
+      
+
+      <!-- 6. Why It Is Different -->
+      
+
+      <!-- 7. How It Compares -->
+      <section id="how-it-compares" class="py-section px-page-margin">
+        <div class="max-w-4xl mx-auto flex flex-col items-center gap-gutter-xl">
+          <div class="text-center flex flex-col items-center gap-gutter-md">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">How it compares</span>
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              EveryCli vs. typical CLI assistants
+            </h2>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant">
+                  <th scope="col" class="py-4 px-5 font-label text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Capability</span>
+                  </th>
+                  <th scope="col" class="py-4 px-5 bg-light-surface-container-low font-headline text-light-on-surface">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md">EveryCli</span>
+                  </th>
+                  <th scope="col" class="py-4 px-5 font-label text-light-on-surface-variant">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Cloud AI Wrappers</span>
+                  </th>
+                  <th scope="col" class="py-4 px-5 font-label text-light-on-surface-variant">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Static Cheat Sheets</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Works offline</span></td>
+                  <td class="py-3.5 px-5 bg-light-surface-container-low text-light-on-surface">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">Yes, local Rust + ONNX</span></span>
+                  </td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">No, cloud API required</span></td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Yes</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Bilingual FR / EN</span></td>
+                  <td class="py-3.5 px-5 bg-light-surface-container-low text-light-on-surface">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">Native FR &amp; EN</span></span>
+                  </td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Prompt-dependent</span></td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">English mostly</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Sentinel risk check</span></td>
+                  <td class="py-3.5 px-5 bg-light-surface-container-low text-light-on-surface">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">Built-in, review first</span></span>
+                  </td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Rare / basic</span></td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">None</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">OS &amp; shell adaptation</span></td>
+                  <td class="py-3.5 px-5 bg-light-surface-container-low text-light-on-surface">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">Auto-detected</span></span>
+                  </td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Manual flags</span></td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Static examples</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Personal YAML commands</span></td>
+                  <td class="py-3.5 px-5 bg-light-surface-container-low text-light-on-surface">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">First-class support</span></span>
+                  </td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">No</span></td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Manual Markdown</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Source code</span></td>
+                  <td class="py-3.5 px-5 bg-light-surface-container-low text-light-on-surface">
+                    <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md" class="font-body text-body-md">Open source (Rust)</span></span>
+                  </td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Often closed</span></td>
+                  <td class="py-3.5 px-5 text-light-on-surface-variant"><span data-design-text-token="body-md" class="font-body text-body-md">Open</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. What You Get (3 Feature Cards with Illustrated Media) -->
+      <section id="what-you-get" class="py-section px-page-margin">
+        <div class="max-w-5xl mx-auto flex flex-col items-center gap-gutter-xl">
+          <div class="text-center flex flex-col items-center gap-gutter-md">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">What you get</span>
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Three pillars built into EveryCli
+            </h2>
+          </div>
+
+          <div class="w-full flex flex-col gap-gutter-lg">
+            <!-- Card A: Bilingual & Platform-Aware -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+              <div class="md:col-span-5 relative min-h-[220px] flex items-center justify-center p-gutter-md">
+                <img src="/images/feature_mountain_lake.jpg" alt="Alpine mountain lake" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="29791c220aba2069===../../images/feature_mountain_lake.jpg">
+                <div class="relative z-10 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3.5 shadow-md w-full max-w-xs flex flex-col gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-1 rounded-md bg-light-surface-container-low font-label text-label-sm">Linux</span>
+                    <span class="px-2 py-1 rounded-md bg-light-surface-container-low font-label text-label-sm">macOS</span>
+                    <span class="px-2 py-1 rounded-md bg-light-surface-container-low font-label text-label-sm">Windows</span>
+                  </div>
+                  <div class="px-2.5 py-1.5 rounded-lg bg-light-primary text-light-on-primary font-mono text-mono-sm text-center">
+                    everycli &#34;lister les ports ouverts&#34;
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-7 p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Bilingual FR/EN &amp; OS-aware output</h3>
+                <ul class="space-y-2 text-light-on-surface-variant">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-body-md text-light-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Write prompts in French or English; <span class="font-mono text-mono-sm">context_detector</span> adapts flags to your OS and shell.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-body-md text-light-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Outputs single commands or multi-step Bash, Zsh, and PowerShell scripts.</span>
+                  </li>
+                </ul>
+                <div>
+                  <button type="button" data-open-download class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface hover:text-light-secondary">
+                    <span data-design-text-token="label-md">Install and try it</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card B: Open-source Rust & YAML Corpus -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+              <div class="md:col-span-7 p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md order-2 md:order-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Open-source Rust, extensible with YAML</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Built on modular crates (<span class="font-mono text-mono-sm">everycli-core</span>, <span class="font-mono text-mono-sm">everycli-daemon</span>, <span class="font-mono text-mono-sm">everycli-inference</span>) with a human-readable YAML corpus.
+                </p>
+                <ul class="space-y-2 text-light-on-surface-variant">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-body-md text-light-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Personal Commands: save, tag, and override your own team or project recipes in YAML.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-body-md text-light-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Optional AI fallback: plug in any OpenAI-compatible endpoint when you want generative help.</span>
+                  </li>
+                </ul>
+                <div>
+                  <a href="#artifacts" class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface hover:text-light-secondary">
+                    <span data-design-text-token="label-md">See all capabilities</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+              <div class="md:col-span-5 relative min-h-[220px] flex items-center justify-center p-gutter-md order-1 md:order-2">
+                <img src="/images/feature_misty_hills.jpg" alt="Misty green mountain ridges" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="0949b10a1ef9aaa3===../../images/feature_misty_hills.jpg">
+                <div class="relative z-10 flex flex-wrap gap-2 justify-center max-w-xs">
+                  <span class="px-3 py-1.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm font-mono text-mono-sm text-light-on-surface">everycli-core</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm font-mono text-mono-sm text-light-on-surface">everycli-daemon</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm font-mono text-mono-sm text-light-on-surface">YAML Corpus</span>
+                  <span class="px-3 py-1.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm font-mono text-mono-sm text-light-on-surface">ONNX</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card C: Speed & Latency Benchmark -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+              <div class="md:col-span-5 relative min-h-[220px] flex items-center justify-center p-gutter-md">
+                <img src="/images/feature_dark_coast.jpg" alt="Dark twilight coastal cliffs" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="6c2424bb58490904===../../images/feature_dark_coast.jpg">
+                <div class="relative z-10 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md shadow-md w-full max-w-xs flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Rust Daemon</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">In-memory</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Lexical Lookup</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">Sub-ms</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Network Latency</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">0 ms (local)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-7 p-gutter-lg lg:p-gutter-xl flex flex-col justify-center gap-gutter-md">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Built for instant, benchmark-grade speed</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Compiled in Rust with a persistent localhost daemon, EveryCli skips cold starts and cloud round-trips.
+                </p>
+                <ul class="space-y-2 text-light-on-surface-variant">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-body-md text-light-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">In-memory YAML lexical scoring resolves exact commands and flags in sub-millisecond time.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-body-md text-light-secondary mt-0.5" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md">Optional local ONNX reranking runs directly on your machine—zero network latency, zero API wait.</span>
+                  </li>
+                </ul>
+                <div>
+                  <a href="#how-it-compares" class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface hover:text-light-secondary">
+                    <span data-design-text-token="label-md">Compare speed &amp; architecture</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Bottom Black-to-Red CTA Banner -->
+      <section id="get-everycli" class="cta-red-glow-bg py-24 lg:py-32 px-page-margin">
+        <div class="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-lg">
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-primary text-balance">
+            Take back control<br>of your terminal
+          </h2>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="#" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-primary px-6 py-3 font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+              <span data-design-text-token="label-lg">Install EveryCli</span>
+            </a>
+            <a href="https://github.com/HE11032006/EveryCli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-full bg-light-primary-container/90 border border-light-on-primary/15 text-light-on-primary px-6 py-3 font-label text-label-lg hover:bg-light-on-primary/15 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+              <span data-design-text-token="label-lg">View the code</span>
+            </a>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container/70 max-w-md text-pretty">
+            Single Rust binary for Linux, macOS, and Windows.<br>
+            Optional ONNX reranking and cloud fallback stay opt-in.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 12. Footer -->
+    <footer class="pt-section border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-5xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-12">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <a href="#" class="flex items-center gap-2.5">
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="26" height="26" rx="7" fill="#141413" stroke="#27272A" stroke-width="1.25"></rect>
+              <path d="M7.5 9.5L12 14L7.5 18.5" stroke="#FAF9F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path>
+              <line x1="14.5" y1="9.5" x2="20.5" y2="9.5" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="14.5" y1="14" x2="18.5" y2="14" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="14.5" y1="18.5" x2="20.5" y2="18.5" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"></line>
+            </svg>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tracking-tight">EveryCli</span>
+          </a>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-xs">
+            Local, bilingual (FR/EN) natural-language CLI assistant written in Rust.
+          </p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="https://github.com/HE11032006/EveryCli" target="_blank" rel="noopener noreferrer" aria-label="EveryCli GitHub" class="w-8 h-8 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+            </a>
+            <a href="https://github.com/HE11032006/EveryCli#readme" target="_blank" rel="noopener noreferrer" aria-label="EveryCli Documentation" class="w-8 h-8 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+            </a>
+            <a href="#see-it-work" aria-label="Interactive Demo" class="w-8 h-8 rounded-full border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">terminal</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
+          <div class="flex flex-col gap-2">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">On this page</h3>
+            <a href="#see-it-work" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Demo</a>
+            <a href="#how-it-compares" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Compare</a>
+            <a href="#what-you-get" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">What you get</a>
+            <a href="#get-everycli" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Get EveryCli</a>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Resources</h3>
+            <a href="https://github.com/HE11032006/EveryCli#readme" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Docs</a>
+            <a href="https://github.com/HE11032006/EveryCli" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">GitHub</a>
+            <a href="https://github.com/HE11032006/EveryCli/releases" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Releases</a>
+          </div>
+          <div class="flex flex-col gap-2">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Stack</h3>
+            <a href="#what-you-get" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Rust Core &amp; Daemon</a>
+            <a href="#see-it-work" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">YAML Corpus</a>
+            <a href="#see-it-work" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Local ONNX</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-page-margin pb-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-light-on-surface-variant">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 EveryCli. Open-source Rust project.</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">github.com/HE11032006/EveryCli</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Install Toast Notification -->
+  <div id="download-toast" hidden class="fixed bottom-6 right-6 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 rounded-xl shadow-lg flex items-center gap-3">
+    <span class="material-symbols-outlined text-body-lg text-light-secondary-container" aria-hidden="true">terminal</span>
+    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">cargo install --git https://github.com/HE11032006/EveryCli</span>
+    <button type="button" id="close-toast" aria-label="Dismiss notification" class="text-light-inverse-on-surface opacity-75 hover:opacity-100">
+      <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // Dropdown menus
+      document.querySelectorAll('[data-dropdown-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var targetId = btn.getAttribute('data-dropdown-toggle');
+          var menu = document.getElementById(targetId);
+          var isHidden = menu.hasAttribute('hidden');
+          document.querySelectorAll('[id^="nav-"]').forEach(function (el) { el.setAttribute('hidden', ''); });
+          if (isHidden) menu.removeAttribute('hidden');
+        });
+      });
+      document.addEventListener('click', function () {
+        document.querySelectorAll('[id^="nav-"]').forEach(function (el) { el.setAttribute('hidden', ''); });
+      });
+
+      // Mobile nav toggle
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Interactive Demo Tabs
+      var demoData = {
+        ask: {
+          caption: 'Interactive preview — bilingual FR/EN prompt resolved for Linux / zsh.',
+          guideTitle: 'Ask in French or English, get the exact command',
+          steps: [
+            'Describe your goal in plain French or English directly in your terminal.',
+            'EveryCli detects your OS and shell, then searches the YAML corpus with lexical + ONNX reranking.',
+            'Review the command and its Sentinel safety badge before copying or running it.'
+          ],
+          chatHeader: 'everycli — review mode',
+          bodyHtml: '<div class="self-end max-w-xs bg-light-surface-container-low border border-light-outline-variant rounded-xl px-3.5 py-2.5"><p class="font-body text-body-sm text-light-on-surface">trouve les fichiers modifiés aujourd\'hui dans src/</p></div><div class="border border-light-outline-variant rounded-xl p-3 bg-light-surface-container-low flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label text-label-sm text-light-on-surface">Matched command (Linux / zsh)</span><span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">Sentinel: Safe</span></div><code class="font-mono text-mono-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-2.5 py-2 text-light-on-surface block">find src/ -type f -mtime 0</code><p class="font-body text-body-sm text-light-on-surface-variant">Lists regular files in <span class="font-mono text-mono-sm">src/</span> modified in the last 24 hours. Ready to copy or confirm.</p></div>'
+        },
+        sentinel: {
+          caption: 'Sentinel inspects every flag and warns before any destructive operation.',
+          guideTitle: 'Catch risky commands with Sentinel review',
+          steps: [
+            'Every resolved command passes through Sentinel before being shown.',
+            'Destructive flags (recursive delete, force push, disk writes) are highlighted with a risk warning.',
+            'Nothing executes automatically—you decide whether to copy, edit, or cancel.'
+          ],
+          chatHeader: 'Sentinel Risk Review',
+          bodyHtml: '<div class="self-end max-w-xs bg-light-surface-container-low border border-light-outline-variant rounded-xl px-3.5 py-2.5"><p class="font-body text-body-sm text-light-on-surface">delete all node_modules folders recursively</p></div><div class="border border-light-outline-variant rounded-xl p-3 bg-light-surface-container-low flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label text-label-sm text-light-on-surface">High-impact operation detected</span><span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm">Sentinel: Caution</span></div><code class="font-mono text-mono-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-2.5 py-2 text-light-on-surface block">find . -name "node_modules" -type d -prune -exec rm -rf \'{}\' +</code><p class="font-body text-body-sm text-light-on-surface-variant">Flags <span class="font-mono text-mono-sm">rm -rf</span> permanent deletion. Preview with <span class="font-mono text-mono-sm">-print</span> first.</p></div>'
+        },
+        corpus: {
+          caption: 'Hybrid retrieval: fast Rust lexical match + optional local ONNX reranking.',
+          guideTitle: 'Search the bilingual YAML corpus locally',
+          steps: [
+            'everycli-daemon keeps the YAML corpus warm in memory over localhost.',
+            'Lexical scoring finds exact command and flag matches in milliseconds.',
+            'everycli-inference optionally reranks top candidates using local ONNX embeddings.'
+          ],
+          chatHeader: 'YAML + ONNX Retrieval',
+          bodyHtml: '<div class="border border-light-outline-variant rounded-xl p-3.5 bg-light-surface-container-low flex flex-col gap-2.5"><div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Top Ranked Scenarios</span><span class="font-mono text-mono-sm text-light-secondary">0.94 ONNX score</span></div><div class="p-2 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between"><span class="font-mono text-mono-sm">lsof -iTCP -sTCP:LISTEN -P -n</span><span class="font-mono text-mono-sm text-light-on-surface-variant">macOS</span></div><div class="p-2 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between"><span class="font-mono text-mono-sm">ss -tulpn</span><span class="font-mono text-mono-sm text-light-on-surface-variant">Linux</span></div></div>'
+        },
+        personal: {
+          caption: 'Save your own team or project commands in personal.yaml.',
+          guideTitle: 'Save and reuse Personal Commands',
+          steps: [
+            'Store recurring project commands with FR/EN descriptions in your personal YAML file.',
+            'Personal Commands take priority alongside the built-in corpus.',
+            'Share your YAML file with teammates via Git without any cloud sync.'
+          ],
+          chatHeader: 'Personal Commands (YAML)',
+          bodyHtml: '<div class="border border-light-outline-variant rounded-xl p-3.5 bg-light-surface-container-low flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">personal.yaml</span><span class="font-mono text-mono-sm text-light-secondary">Custom recipe</span></div><code class="font-mono text-mono-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-2.5 py-2 text-light-on-surface block">cargo test --workspace --all-features</code><p class="font-body text-body-sm text-light-on-surface-variant">Matched from prompt: "lancer tous les tests rust".</p></div>'
+        },
+        script: {
+          caption: 'Generate clean multi-step shell scripts for Bash, Zsh, or PowerShell.',
+          guideTitle: 'Generate multi-step shell scripts',
+          steps: [
+            'Ask for a multi-step workflow such as archiving logs or setting up a venv.',
+            'EveryCli formats the script for your detected shell (Bash, Zsh, or PowerShell).',
+            'Review each line with Sentinel before saving or executing.'
+          ],
+          chatHeader: 'Shell & Script Output',
+          bodyHtml: '<div class="border border-light-outline-variant rounded-xl p-3.5 bg-light-surface-container-low flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">backup_logs.sh (Bash)</span><span class="font-mono text-mono-sm text-light-secondary">Sentinel: Safe</span></div><code class="font-mono text-mono-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-2.5 py-2 text-light-on-surface block">mkdir -p ./archive &amp;&amp; tar -czf ./archive/logs_$(date +%F).tar.gz ./logs</code></div>'
+        },
+        ai: {
+          caption: 'Optional OpenAI-compatible AI fallback when the corpus has no match.',
+          guideTitle: 'Connect an optional OpenAI-compatible LLM',
+          steps: [
+            'EveryCli works 100% offline by default using the YAML corpus and ONNX.',
+            'Optionally point it to Ollama, vLLM, or any OpenAI-compatible API for edge cases.',
+            'AI-generated commands still go through Sentinel risk review before you see them.'
+          ],
+          chatHeader: 'Optional AI Fallback',
+          bodyHtml: '<div class="border border-light-outline-variant rounded-xl p-3.5 bg-light-surface-container-low flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-label text-label-md text-light-on-surface">Endpoint: localhost:11434/v1</span><span class="font-mono text-mono-sm text-light-secondary">OpenAI-compat</span></div><p class="font-body text-body-sm text-light-on-surface-variant">Fallback invoked only when local YAML + ONNX confidence is below threshold. Output gated by Sentinel.</p></div>'
+        }
+      };
+
+      document.querySelectorAll('.demo-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-demo-tab');
+          var data = demoData[key];
+          if (!data) return;
+
+          document.querySelectorAll('.demo-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'demo-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'demo-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label transition-colors duration-state-change';
+
+          document.getElementById('demo-video-caption').textContent = data.caption;
+          document.getElementById('demo-guide-title').textContent = data.guideTitle;
+          document.getElementById('demo-chat-header').textContent = data.chatHeader;
+          document.getElementById('demo-app-body').innerHTML = data.bodyHtml;
+
+          var stepsList = document.getElementById('demo-guide-steps');
+          stepsList.innerHTML = data.steps.map(function (step, idx) {
+            return '<li class="flex items-start gap-3">' +
+              '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary shrink-0 mt-0.5 font-label text-label-sm">' + (idx + 1) + '</span>' +
+              '<p class="font-body text-body-md text-light-on-surface-variant">' + step + '</p>' +
+              '</li>';
+          }).join('');
+        });
+      });
+
+      // Interactive CLI query simulation
+      var askBtn = document.getElementById('demo-ask-btn');
+      var promptInput = document.getElementById('demo-prompt-input');
+      if (askBtn && promptInput) {
+        askBtn.addEventListener('click', function () {
+          var val = promptInput.value.trim();
+          if (!val) return;
+          var body = document.getElementById('demo-app-body');
+          var bubble = document.createElement('div');
+          bubble.className = 'self-end max-w-xs bg-light-surface-container-low border border-light-outline-variant rounded-xl px-3.5 py-2.5';
+          bubble.innerHTML = '<p class="font-body text-body-sm text-light-on-surface"></p>';
+          bubble.querySelector('p').textContent = val;
+          body.appendChild(bubble);
+          promptInput.value = '';
+        });
+      }
+
+      // Hero copyable install commands
+      document.querySelectorAll('[data-copy-command]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-copy-command');
+          if (!cmd) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).catch(function () {});
+          }
+          var icon = btn.querySelector('.copy-icon');
+          var label = btn.querySelector('.copy-label');
+          if (icon) icon.textContent = 'check';
+          if (label) label.textContent = 'Copied';
+          setTimeout(function () {
+            if (icon) icon.textContent = 'content_copy';
+            if (label) label.textContent = 'Copy';
+          }, 2000);
+        });
+      });
+
+      // Install toast
+      var toast = document.getElementById('download-toast');
+      var closeToast = document.getElementById('close-toast');
+      document.querySelectorAll('[data-open-download]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          toast.removeAttribute('hidden');
+        });
+      });
+      if (closeToast) {
+        closeToast.addEventListener('click', function () {
+          toast.setAttribute('hidden', '');
+        });
+      }
+
+      // Flame Paths animated canvas backdrop (glowing flame tongues that gust and flare up)
+      var flameCanvas = document.getElementById('flame-paths-canvas');
+      if (flameCanvas && flameCanvas.getContext) {
+        var ctx = flameCanvas.getContext('2d');
+        var width = 0;
+        var height = 0;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var tongues = [
+          { x: 0.08, sway: 0.045, speed: 0.85, phase: 0.2, height: 0.78, width: 28, c1: 'rgba(225, 29, 72, 0.42)', c2: 'rgba(249, 115, 22, 0.14)' },
+          { x: 0.15, sway: 0.055, speed: 1.05, phase: 1.4, height: 0.88, width: 42, c1: 'rgba(185, 28, 28, 0.48)', c2: 'rgba(251, 146, 60, 0.18)' },
+          { x: 0.22, sway: 0.040, speed: 0.75, phase: 2.6, height: 0.72, width: 22, c1: 'rgba(244, 63, 94, 0.36)', c2: 'rgba(2, 132, 199, 0.14)' },
+          { x: 0.30, sway: 0.060, speed: 1.15, phase: 0.8, height: 0.94, width: 52, c1: 'rgba(225, 29, 72, 0.50)', c2: 'rgba(249, 115, 22, 0.20)' },
+          { x: 0.38, sway: 0.050, speed: 0.92, phase: 3.1, height: 0.84, width: 34, c1: 'rgba(249, 115, 22, 0.38)', c2: 'rgba(251, 191, 36, 0.12)' },
+          { x: 0.45, sway: 0.065, speed: 1.25, phase: 1.9, height: 0.98, width: 58, c1: 'rgba(225, 29, 72, 0.55)', c2: 'rgba(244, 63, 94, 0.22)' },
+          { x: 0.53, sway: 0.055, speed: 1.10, phase: 4.2, height: 0.92, width: 48, c1: 'rgba(185, 28, 28, 0.50)', c2: 'rgba(249, 115, 22, 0.18)' },
+          { x: 0.60, sway: 0.048, speed: 0.88, phase: 2.2, height: 0.82, width: 30, c1: 'rgba(244, 63, 94, 0.40)', c2: 'rgba(56, 189, 248, 0.12)' },
+          { x: 0.68, sway: 0.058, speed: 1.18, phase: 0.5, height: 0.90, width: 44, c1: 'rgba(225, 29, 72, 0.46)', c2: 'rgba(249, 115, 22, 0.16)' },
+          { x: 0.76, sway: 0.045, speed: 0.95, phase: 3.7, height: 0.78, width: 32, c1: 'rgba(185, 28, 28, 0.42)', c2: 'rgba(251, 146, 60, 0.14)' },
+          { x: 0.84, sway: 0.052, speed: 1.02, phase: 1.1, height: 0.85, width: 38, c1: 'rgba(225, 29, 72, 0.38)', c2: 'rgba(2, 132, 199, 0.14)' },
+          { x: 0.92, sway: 0.042, speed: 0.82, phase: 2.9, height: 0.70, width: 24, c1: 'rgba(244, 63, 94, 0.34)', c2: 'rgba(249, 115, 22, 0.12)' }
+        ];
+
+        function resizeFlameCanvas() {
+          var rect = flameCanvas.getBoundingClientRect();
+          width = Math.max(rect.width, 320);
+          height = Math.max(rect.height, 480);
+          flameCanvas.width = Math.floor(width * dpr);
+          flameCanvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawFlamePaths(t) {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = '#0B0B0D';
+          ctx.fillRect(0, 0, width, height);
+
+          // Ambient ember glow at bottom-center
+          var ambient = ctx.createRadialGradient(width * 0.5, height * 0.92, 20, width * 0.5, height * 0.75, width * 0.65);
+          ambient.addColorStop(0, 'rgba(185, 28, 28, 0.28)');
+          ambient.addColorStop(0.55, 'rgba(127, 29, 29, 0.10)');
+          ambient.addColorStop(1, 'rgba(11, 11, 13, 0)');
+          ctx.fillStyle = ambient;
+          ctx.fillRect(0, 0, width, height);
+
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.lineCap = 'round';
+
+          for (var i = 0; i < tongues.length; i++) {
+            var f = tongues[i];
+            var flare = 0.85 + 0.15 * Math.sin(t * f.speed * 1.3 + f.phase);
+            var baseX = width * f.x;
+            var baseY = height * 1.04;
+            var tipY = height * (1 - f.height * flare);
+            var gust1 = Math.sin(t * f.speed + f.phase) * width * f.sway;
+            var gust2 = Math.cos(t * f.speed * 0.85 + f.phase * 1.5) * width * (f.sway * 1.25);
+            var tipX = baseX + gust2 * 0.9 - width * 0.03;
+
+            var grad = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
+            grad.addColorStop(0, f.c1);
+            grad.addColorStop(0.55, f.c2);
+            grad.addColorStop(1, 'rgba(11, 11, 13, 0)');
+
+            ctx.save();
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = f.width * (0.9 + 0.2 * Math.sin(t * 1.1 + f.phase));
+            ctx.shadowColor = f.c1;
+            ctx.shadowBlur = 32;
+            ctx.beginPath();
+            ctx.moveTo(baseX, baseY);
+            ctx.bezierCurveTo(
+              baseX + gust1,
+              baseY - (baseY - tipY) * 0.36,
+              tipX - gust1 * 0.7,
+              baseY - (baseY - tipY) * 0.72,
+              tipX,
+              tipY
+            );
+            ctx.stroke();
+
+            // Crisp inner core filament
+            ctx.lineWidth = Math.max(2, f.width * 0.14);
+            ctx.shadowBlur = 14;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        resizeFlameCanvas();
+        drawFlamePaths(1.4);
+
+        window.addEventListener('resize', function () {
+          resizeFlameCanvas();
+          if (reducedMotion) drawFlamePaths(1.4);
+        });
+
+        if (!reducedMotion) {
+          var start = performance.now();
+          function tick(now) {
+            var t = 1.4 + (now - start) * 0.001;
+            drawFlamePaths(t);
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
