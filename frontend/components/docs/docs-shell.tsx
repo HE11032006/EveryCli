@@ -17,7 +17,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
     <div className="w-full">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 overflow-y-auto bg-[#0B0B0D] px-6 py-6 lg:block xl:w-80 xl:px-8">
         <Link href="/" className="mb-8 flex items-center gap-2.5">
-          <BrandMark />
+          <BrandMark className="h-10 w-10" />
           <span className="font-headline text-[20px] font-bold tracking-tight text-[#F5F3F2]">EveryCli</span>
         </Link>
         <DocsSidebar />
