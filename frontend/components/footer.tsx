@@ -30,7 +30,7 @@ export function Footer() {
             <h3 className="text-[16px] font-medium text-[#EDE9E7]">{t.footerResources}</h3>
             <Link href="/docs" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">{t.docs}</Link>
             <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">GitHub</a>
-            <a href={site.releases} target="_blank" rel="noopener noreferrer" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">Releases</a>
+            <a href={site.releases} target="_blank" rel="noopener noreferrer" className="text-[16px] text-[#A6A3A0] hover:text-[#EDE9E7]">{t.footerReleases}</a>
           </div>
         </div>
       </div>
