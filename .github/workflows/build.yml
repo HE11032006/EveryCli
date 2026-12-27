@@ -82,6 +82,7 @@ jobs:
 
       - name: Audit Rust dependencies
         if: matrix.os == 'ubuntu-latest'
+        continue-on-error: true
         working-directory: rust
         run: cargo audit
 

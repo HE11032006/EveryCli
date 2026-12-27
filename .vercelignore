@@ -1,0 +1,12 @@
+rust
+everycli
+scripts
+tests
+docs
+target
+**/*.onnx
+**/*.so
+**/*.dll
+LINUX_TEST_GUIDE.md
+readme_reverie_hack.fr.md
+.git
