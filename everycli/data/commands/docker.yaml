@@ -201,8 +201,8 @@
   commands:
     linux: "docker inspect nom-conteneur"
     windows: "docker inspect nom-conteneur"
-  explanation: Affiche toute la configuration du conteneur en JSON — réseau, volumes, variables d'environnement.
-  explanation_en: "Shows all container configuration in JSON — network, volumes, environment variables."
+  explanation: Affiche toute la configuration du conteneur en JSON   réseau, volumes, variables d'environnement.
+  explanation_en: "Shows all container configuration in JSON   network, volumes, environment variables."
 
 - id: docker_copy_file_to_container
   description: Copier un fichier vers un conteneur
@@ -317,8 +317,8 @@
     windows: "docker system prune -a"
   explanation: Supprime conteneurs arrêtés, images inutilisées, réseaux orphelins et cache de build.
   explanation_en: "Removes stopped containers, unused images, orphaned networks and build cache."
-  warning: Action irréversible — tout ce qui n'est pas utilisé sera supprimé.
-  warning_en: "Irreversible action — anything not used will be deleted."
+  warning: Action irréversible   tout ce qui n'est pas utilisé sera supprimé.
+  warning_en: "Irreversible action   anything not used will be deleted."
 
 - id: docker_system_df
   description: Voir l'espace disque utilisé par Docker

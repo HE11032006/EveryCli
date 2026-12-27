@@ -1,4 +1,4 @@
-﻿"""Tests for core/search_engine.py — uses fakes, zero real I/O."""
+﻿"""Tests for core/search_engine.py   uses fakes, zero real I/O."""
 
 import pytest
 from everycli.core.models import Command, OS, Scenario, SearchResult
@@ -146,12 +146,12 @@ class TestSearchEngine:
 
 class TestNamespaceScopeFiltering:
     """Explicit 'namespace: query' scope must filter on the reliable `namespace`
-    field, not only on free-text tags — tags can be incomplete or inconsistent."""
+    field, not only on free-text tags   tags can be incomplete or inconsistent."""
 
     def test_explicit_scope_matches_namespace_even_without_matching_tag(
         self, composer_scenario, npm_scenario
     ):
-        # Neither scenario has the literal word "composer" in its tags —
+        # Neither scenario has the literal word "composer" in its tags  
         # only namespace distinguishes them.
         engine = SearchEngine(
             FakeLoader([composer_scenario, npm_scenario]),
@@ -197,7 +197,7 @@ class TestContextDetection:
         self, composer_scenario, npm_scenario
     ):
         # Matcher ranks npm first, but the detected project context is composer
-        # (e.g. a composer.json was found in the cwd) — composer should win.
+        # (e.g. a composer.json was found in the cwd)   composer should win.
         engine = SearchEngine(
             FakeLoader([composer_scenario, npm_scenario]),
             FakeMatcher([(npm_scenario, 0.9), (composer_scenario, 0.89)]),
@@ -224,7 +224,7 @@ class TestContextDetection:
         assert results[0].scenario.namespace == "npm"
 
     def test_context_detector_is_optional_for_backward_compat(self, scenario):
-        # No context_detector argument at all — must still work (existing callers).
+        # No context_detector argument at all   must still work (existing callers).
         engine = SearchEngine(
             FakeLoader([scenario]),
             FakeMatcher([(scenario, 0.9)]),
@@ -236,7 +236,7 @@ class TestContextDetection:
     def test_context_with_no_matching_namespace_falls_back_unfiltered(
         self, composer_scenario, npm_scenario
     ):
-        # Detected namespace has no scenarios at all — don't return empty-handed.
+        # Detected namespace has no scenarios at all   don't return empty-handed.
         engine = SearchEngine(
             FakeLoader([composer_scenario, npm_scenario]),
             FakeMatcher([(npm_scenario, 0.9), (composer_scenario, 0.89)]),

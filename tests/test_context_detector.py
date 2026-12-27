@@ -1,4 +1,4 @@
-"""Tests for infra/context_detector.py — real filesystem, isolated in tmp dirs."""
+"""Tests for infra/context_detector.py   real filesystem, isolated in tmp dirs."""
 
 import tempfile
 from pathlib import Path

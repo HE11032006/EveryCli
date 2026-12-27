@@ -1,5 +1,5 @@
 """
-validate_corpus.py — validateur strict, indépendant du loader applicatif.
+validate_corpus.py   validateur strict, indépendant du loader applicatif.
 
 Le loader (`everycli/infra/yaml_loader.py`) est volontairement TOLÉRANT : une
 entrée cassée est logguée et ignorée, pour que l'app ne plante jamais chez un
@@ -40,7 +40,7 @@ _KNOWN_KINDS = set(_REQUIRED_FIELDS)
 
 
 def _extract_entries(data):
-    """Même logique récursive que YamlLoader — supporte listes plates et
+    """Même logique récursive que YamlLoader   supporte listes plates et
     catégories imbriquées (bash_command.yaml, linux.yaml, docker_compose.yaml)."""
     if isinstance(data, list):
         for item in data:
@@ -75,7 +75,7 @@ def _validate_entry(entry: dict, source_file: str) -> list[str]:
     if kind == "command" and "command" not in entry and "commands" not in entry:
         errors.append(
             f"{source_file} :: {entry_id} (kind=command) : ni 'command' ni "
-            f"'commands' présent — aucune commande à exécuter"
+            f"'commands' présent   aucune commande à exécuter"
         )
 
     return errors
@@ -93,7 +93,7 @@ def validate_corpus(data_dir: Path) -> list[str]:
         try:
             data = yaml.safe_load(raw)
         except yaml.YAMLError as e:
-            errors.append(f"{yaml_file.name} : YAML invalide — {e}")
+            errors.append(f"{yaml_file.name} : YAML invalide   {e}")
             continue
 
         for entry in _extract_entries(data):

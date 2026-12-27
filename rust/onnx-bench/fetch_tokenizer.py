@@ -19,7 +19,7 @@ tokenizer.save_pretrained(str(OUTPUT_DIR))
 is_fast = tokenizer.is_fast
 print(f"Tokenizer sauvegardé dans {OUTPUT_DIR} (fast={is_fast})")
 if not is_fast:
-    print("ATTENTION: tokenizer lent (pas de tokenizer.json) — il faudra une conversion manuelle côté Rust.")
+    print("ATTENTION: tokenizer lent (pas de tokenizer.json)   il faudra une conversion manuelle côté Rust.")
 
 print("\nContenu du dossier :")
 for f in sorted(OUTPUT_DIR.iterdir()):

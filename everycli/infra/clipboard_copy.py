@@ -33,7 +33,7 @@ class ClipboardCopy:
                     check=True,
                 )
             else:
-                # Linux — essaie xclip puis xsel
+                # Linux   essaie xclip puis xsel
                 try:
                     subprocess.run(
                         ["xclip", "-selection", "clipboard"],

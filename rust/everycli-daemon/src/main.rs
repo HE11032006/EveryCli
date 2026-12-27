@@ -1,4 +1,4 @@
-//! Serveur TCP Rust natif pour EveryCli — remplace le daemon Python
+//! Serveur TCP Rust natif pour EveryCli   remplace le daemon Python
 //! (`everycli/infra/daemon_server.py`) sans toucher au client (protocole
 //! JSON ligne-par-ligne identique sur 127.0.0.1:51821, voir
 //! `everycli-core::daemon` pour l'implémentation client).
@@ -7,7 +7,7 @@
 //! reranking sémantique via `everycli-inference` (ONNX Runtime).
 //!
 //! Un thread par connexion (voir `run_daemon`), état partagé derrière un
-//! `Arc<Mutex<DaemonState>>` — l'acceptation de nouvelles connexions n'est
+//! `Arc<Mutex<DaemonState>>`   l'acceptation de nouvelles connexions n'est
 //! plus bloquée par une requête lente en cours de traitement.
 //!
 //! Variables d'environnement (toutes optionnelles, défauts pensés pour un
@@ -34,7 +34,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 /// Poids du score lexical vs sémantique dans le score hybride final.
-/// Point de départ arbitraire — à calibrer contre le corpus réel une fois
+/// Point de départ arbitraire   à calibrer contre le corpus réel une fois
 /// qu'on a un jeu de requêtes de référence avec les résultats attendus.
 const LEXICAL_WEIGHT: f32 = 0.45;
 const SEMANTIC_WEIGHT: f32 = 0.55;
@@ -44,7 +44,7 @@ const MIN_RELEVANCE_SCORE: f32 = 0.50;
 
 /// Bonus additif quand le namespace du scénario correspond au namespace
 /// explicite détecté dans la requête (mot-clé comme "docker", "git"...).
-/// C'est un BONUS, pas un filtre dur — un scénario hors du namespace
+/// C'est un BONUS, pas un filtre dur   un scénario hors du namespace
 /// détecté reste candidat, il doit juste gagner honnêtement via son score
 /// lexical/sémantique. Important pour que les commandes ajoutées par
 /// l'utilisateur (`everycli add`), potentiellement dans un namespace
@@ -87,7 +87,7 @@ fn env_path(var: &str, default: &str) -> PathBuf {
 }
 
 /// Dossier des commandes ajoutées par l'utilisateur via `everycli add`
-/// (`~/.everycli/commands`), fusionné avec le corpus intégré — même
+/// (`~/.everycli/commands`), fusionné avec le corpus intégré   même
 /// résolution de chemin que le côté client (`everycli-rs`), pour que le
 /// daemon voie exactement les mêmes commandes perso que le repli local.
 fn user_data_dir() -> PathBuf {
@@ -112,16 +112,16 @@ fn dylib_default_name() -> &'static str {
     }
 }
 
-/// Cache disque des embeddings du corpus — évite de recalculer les ~450
+/// Cache disque des embeddings du corpus   évite de recalculer les ~450
 /// embeddings (4-6.5s mesurés) à chaque démarrage du daemon quand ni le
 /// corpus ni le modèle n'ont changé.
 #[derive(Serialize, Deserialize)]
 struct EmbeddingsCache {
     /// Hash du contenu (ids+descriptions du corpus + métadonnées du fichier
-    /// modèle) — toute divergence invalide le cache automatiquement, pas
+    /// modèle)   toute divergence invalide le cache automatiquement, pas
     /// besoin de gestion manuelle de version.
     key: String,
-    /// Même ordre que `ids` — `embeddings[i]` correspond à `ids[i]`.
+    /// Même ordre que `ids`   `embeddings[i]` correspond à `ids[i]`.
     ids: Vec<String>,
     embeddings: Vec<Vec<f32>>,
 }
@@ -168,7 +168,7 @@ fn compute_cache_key(scenarios: &[Scenario], documents: &[String], model_path: &
     for (scenario, document) in scenarios.iter().zip(documents.iter()) {
         scenario.id.hash(&mut hasher);
         // On hash le texte RÉELLEMENT embeddé (description+tags+explication+
-        // commande), pas juste `description` — sinon toute évolution de la
+        // commande), pas juste `description`   sinon toute évolution de la
         // construction du document (voir build_corpus) laisse un cache
         // obsolète silencieusement "valide", et le daemon sert des
         // embeddings calculés avec une ancienne logique sans le signaler.
@@ -181,7 +181,7 @@ fn compute_cache_key(scenarios: &[Scenario], documents: &[String], model_path: &
 /// (Re)charge le corpus. Réutilise les embeddings du cache disque s'ils
 /// correspondent exactement (même hash de contenu) ; sinon les recalcule en
 /// un seul appel batché et écrit le cache pour la prochaine fois (best
-/// effort — un échec d'écriture du cache n'empêche pas le démarrage).
+/// effort   un échec d'écriture du cache n'empêche pas le démarrage).
 fn build_corpus(
     data_dir: &Path,
     user_dir: &Path,
@@ -213,7 +213,7 @@ fn build_corpus(
         && cache.ids.len() == scenarios.len()
         && cache.ids.iter().zip(scenarios.iter()).all(|(id, s)| id == &s.id)
     {
-        eprintln!("Cache d'embeddings valide trouvé ({} scénarios) — calcul évité.", scenarios.len());
+        eprintln!("Cache d'embeddings valide trouvé ({} scénarios)   calcul évité.", scenarios.len());
         let id_to_index: HashMap<String, usize> = scenarios
             .iter()
             .enumerate()
@@ -243,10 +243,10 @@ fn build_corpus(
     match serde_json::to_string(&cache) {
         Ok(serialized) => {
             if let Err(e) = std::fs::write(&cache_file, serialized) {
-                eprintln!("Avertissement : échec d'écriture du cache d'embeddings ({e}) — pas bloquant.");
+                eprintln!("Avertissement : échec d'écriture du cache d'embeddings ({e})   pas bloquant.");
             }
         }
-        Err(e) => eprintln!("Avertissement : échec de sérialisation du cache d'embeddings ({e}) — pas bloquant."),
+        Err(e) => eprintln!("Avertissement : échec de sérialisation du cache d'embeddings ({e})   pas bloquant."),
     }
 
     Ok((scenarios, embeddings, id_to_index))

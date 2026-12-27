@@ -1,7 +1,7 @@
 """
 Baseline de comparaison : mesure le temps d'inférence du chemin Python actuel
 (sentence-transformers), dans les mêmes conditions que onnx-bench (modèle déjà
-chargé, warmup fait, 1 requête à la fois) — pour une comparaison honnête.
+chargé, warmup fait, 1 requête à la fois)   pour une comparaison honnête.
 
 Usage : python bench.py   (depuis rust/onnx-bench/python_baseline/, avec le
 venv du projet activé)

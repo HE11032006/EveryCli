@@ -1,5 +1,5 @@
 ﻿# Assemble un dossier "dist\windows" qui imite ce qu'une vraie release
-# GitHub contient — sert à tester install.ps1 localement avant de publier.
+# GitHub contient   sert à tester install.ps1 localement avant de publier.
 # Le job CI assemble le même contenu dans l'archive Windows de release.
 #
 # Usage (depuis la racine du repo, C:\EveryCli) :

@@ -1,4 +1,4 @@
-"""Tests for training/build_pairs.py — training pair construction for the
+"""Tests for training/build_pairs.py   training pair construction for the
 semantic model fine-tuning script (does not touch the real corpus or run
 any training; pure data-shaping logic)."""
 

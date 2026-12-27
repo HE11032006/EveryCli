@@ -1,5 +1,5 @@
 """
-EveryCLI Daemon — Point d'entrée haute performance.
+EveryCLI Daemon   Point d'entrée haute performance.
 """
 
 import asyncio

@@ -1,5 +1,5 @@
 """
-SearchEngine — orchestrates the full search flow.
+SearchEngine   orchestrates the full search flow.
 Depends only on interfaces, never on concrete implementations.
 This is the heart of EveryCLI.
 """
@@ -27,7 +27,7 @@ _CONTEXT_COMPETITIVE_RATIO = 0.85
 class SearchEngine:
     """
     Orchestrates: load scenarios → fit matcher → resolve query → return results.
-    Receives all dependencies via injection — fully testable without real files or OS.
+    Receives all dependencies via injection   fully testable without real files or OS.
     """
 
     def __init__(
@@ -106,7 +106,7 @@ class SearchEngine:
         Supports scoped search via 'tag: query', and auto-scoping from either:
           - `context_override`: namespaces detected by the caller (e.g. the
             daemon, forwarding what its client detected in the user's real
-            cwd — the daemon's own cwd isn't meaningful for this), or
+            cwd   the daemon's own cwd isn't meaningful for this), or
           - the injected ContextDetector, when no override is given (used for
             in-process/local search, where self's cwd IS the user's cwd).
         `context_override` takes priority over the injected ContextDetector.

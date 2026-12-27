@@ -7,11 +7,11 @@ from everycli.infra.semantic_matcher import SemanticMatcher
 class HybridMatcher:
     """
     Two-stage matcher:
-    1. TF-IDF — instant, keyword-based
-    2. Semantic — slower, meaning-based, always pre-loaded
+    1. TF-IDF   instant, keyword-based
+    2. Semantic   slower, meaning-based, always pre-loaded
     
     The semantic model is fitted once at boot() and cached on disk.
-    match() never triggers a fit — always fast after boot.
+    match() never triggers a fit   always fast after boot.
     """
 
     def __init__(
@@ -46,7 +46,7 @@ class HybridMatcher:
     def fit(self, scenarios: list[Scenario]) -> None:
         """
         Fit both matchers at boot.
-        Semantic uses disk cache — only slow on first ever run.
+        Semantic uses disk cache   only slow on first ever run.
         """
         if not scenarios:
             return
@@ -62,13 +62,13 @@ class HybridMatcher:
 
         self.used_semantic = False
 
-        # ── Fast path — TF-IDF only ───────────────────────────────────────────
+        # ── Fast path   TF-IDF only ───────────────────────────────────────────
         tfidf_results = self._tfidf.match(query, top_k=20)
 
         if self._can_use_fast_path(tfidf_results):
             return tfidf_results[:top_k]
 
-        # ── Slow path — combine TF-IDF + Semantic ────────────────────────────
+        # ── Slow path   combine TF-IDF + Semantic ────────────────────────────
         self.used_semantic = True
 
         semantic_results = self._semantic.match(query, top_k=20)

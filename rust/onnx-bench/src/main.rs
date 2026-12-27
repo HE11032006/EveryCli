@@ -7,14 +7,14 @@
 //! (https://docs.rs/ort/2.0.0-rc.13/ort/) le 08/08/2026.
 //!
 //! Utilise la feature "load-dynamic" : onnxruntime.dll est chargée au runtime
-//! (via ort::init_from) au lieu d'être liée statiquement à la compilation —
+//! (via ort::init_from) au lieu d'être liée statiquement à la compilation  
 //! ça évite le conflit de liaison MSVC (LNK2005/LNK1120) rencontré avec la
 //! liaison statique par défaut. Place onnxruntime.dll dans ./runtime/ avant
 //! de lancer (voir HACKATHON_PLAN.md, Axe 1).
 //!
 //! Piège important : `ort::Error<R>` embarque parfois la ressource R elle-même
 //! (ex: SessionBuilder, qui contient des pointeurs bruts non Send/Sync). anyhow
-//! refuse donc la conversion automatique via `?` sur ces erreurs — il faut les
+//! refuse donc la conversion automatique via `?` sur ces erreurs   il faut les
 //! convertir explicitement en String/anyhow::Error via `.map_err(ort_err)`
 //! plutôt que `?` directement. Si `cargo build` sort encore des erreurs,
 //! colle-les-moi telles quelles.
@@ -48,7 +48,7 @@ const SAMPLE_QUERIES: &[&str] = &[
 /// Nombre d'itérations pour la mesure de latence (après warmup).
 const BENCH_ITERATIONS: usize = 200;
 
-/// Mean pooling masqué par l'attention_mask — indexation directe, pas de
+/// Mean pooling masqué par l'attention_mask   indexation directe, pas de
 /// vues/slices intermédiaires, pour éviter tout problème d'emprunt.
 fn mean_pool(last_hidden_state: &ArrayViewD<f32>, attention_mask: &Array2<i64>) -> Array2<f32> {
     let shape = last_hidden_state.shape();
@@ -115,7 +115,7 @@ fn encode_batch(session: &mut Session, tokenizer: &Tokenizer, texts: &[&str]) ->
         }
     }
 
-    // `Tensor::from_array` prend possession de l'array — on garde une copie
+    // `Tensor::from_array` prend possession de l'array   on garde une copie
     // de attention_mask pour le pooling, qui en a encore besoin après le run.
     let attention_mask_for_pooling = attention_mask.clone();
 
@@ -131,7 +131,7 @@ fn encode_batch(session: &mut Session, tokenizer: &Tokenizer, texts: &[&str]) ->
         })
         .map_err(ort_err)?;
 
-    // Le nom de sortie dépend de comment optimum a exporté le modèle — si ça
+    // Le nom de sortie dépend de comment optimum a exporté le modèle   si ça
     // plante ici avec "key not found", regarde les vrais noms avec :
     // python -c "import onnx; m = onnx.load('models/everycli-minilm-ft/model.onnx'); print([o.name for o in m.graph.output])"
     let last_hidden_state = outputs["last_hidden_state"]
@@ -143,7 +143,7 @@ fn encode_batch(session: &mut Session, tokenizer: &Tokenizer, texts: &[&str]) ->
 }
 
 fn main() -> Result<()> {
-    // Chargement dynamique de onnxruntime.dll (feature "load-dynamic") — doit
+    // Chargement dynamique de onnxruntime.dll (feature "load-dynamic")   doit
     // être fait AVANT toute autre opération ort (Session::builder inclus).
     let dylib_path = Path::new("runtime").join(if cfg!(windows) {
         "onnxruntime.dll"

@@ -1,6 +1,6 @@
 """
-AddEngine — orchestrates adding a new scenario.
-Depends only on interfaces — fully testable.
+AddEngine   orchestrates adding a new scenario.
+Depends only on interfaces   fully testable.
 """
 
 import re
@@ -19,7 +19,7 @@ def _slugify(text: str) -> str:
 class AddEngine:
     """
     Orchestrates the creation and persistence of a new scenario.
-    Receives all data already validated — no I/O here.
+    Receives all data already validated   no I/O here.
     """
 
     def __init__(self, writer: ScenarioWriter):

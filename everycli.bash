@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# EveryCli Bash integration — source this file from your ~/.bashrc or ~/.bash_profile
+# EveryCli Bash integration   source this file from your ~/.bashrc or ~/.bash_profile
 # 
 # Usage:
 #   echo '. /path/to/EveryCli/everycli.bash' >> ~/.bashrc
@@ -48,7 +48,7 @@ evc() {
     local query="$*"
 
     # The child process writes the rich display to stderr, and only the raw
-    # command to stdout — so we capture stdout cleanly here.
+    # command to stdout   so we capture stdout cleanly here.
     local selected
     selected="$(_everycli_run "$query" 2>/dev/tty)"
     local exit_code=$?
@@ -58,7 +58,7 @@ evc() {
     fi
 
     # Insert the command into the readline buffer so the user can review/edit
-    # it before pressing Enter — we never execute automatically.
+    # it before pressing Enter   we never execute automatically.
     if [[ -n "$READLINE_LINE" ]] || declare -p READLINE_LINE &>/dev/null 2>&1; then
         # We're inside a readline-aware context (bind -x)
         READLINE_LINE="$selected"

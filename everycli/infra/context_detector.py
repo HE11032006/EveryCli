@@ -1,7 +1,7 @@
 """
-ProjectContextDetector — detects the likely command namespace(s) from marker
+ProjectContextDetector   detects the likely command namespace(s) from marker
 files in the current working directory (e.g. composer.json -> 'composer').
-Pure filesystem check, no network, no heavy import — must stay negligible
+Pure filesystem check, no network, no heavy import   must stay negligible
 compared to the search itself.
 """
 

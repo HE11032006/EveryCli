@@ -37,8 +37,8 @@
     windows: "git filter-branch --msg-filter \"sed 's/ancien/nouveau/g'\" -- --all"
   explanation: Réécrit l'historique de tous tes commits. Un force push sera nécessaire.
   explanation_en: "Rewrite the history of all your commits. A force push will be necessary."
-  warning: Modifie l'historique partagé — préviens ton équipe avant.
-  warning_en: "Edit shared history — let your team know first."
+  warning: Modifie l'historique partagé   préviens ton équipe avant.
+  warning_en: "Edit shared history   let your team know first."
   errors:
     - trigger: "fatal: bad revision"
       cause: Tu n'es pas dans un dépôt Git
@@ -274,8 +274,8 @@
     windows: "git rebase -i HEAD~N"
   explanation: Remplace N par le nombre de commits à fusionner. Dans l'éditeur, remplace 'pick' par 'squash' sur les commits à fusionner.
   explanation_en: "Replace N with the number of commits to merge. In the editor, replace 'pick' with 'squash' on the commits to merge."
-  warning: Modifie l'historique — ne pas faire sur une branche partagée.
-  warning_en: "Modify history — do not do this on a shared branch."
+  warning: Modifie l'historique   ne pas faire sur une branche partagée.
+  warning_en: "Modify history   do not do this on a shared branch."
 
 - id: git_view_commit_history
   description: Voir l'historique des commits

@@ -1,9 +1,9 @@
-"""Tests for tools/validate_corpus.py — the strict corpus validator.
+"""Tests for tools/validate_corpus.py   the strict corpus validator.
 
 Unlike YamlLoader (tolerant, skips bad entries so the running app never
 crashes), this validator is meant to be run explicitly (locally, in CI, or
 after a Codex-generated batch) and must FAIL LOUDLY, reporting every problem
-in the corpus at once — not just the first one.
+in the corpus at once   not just the first one.
 """
 
 import tempfile
@@ -59,7 +59,7 @@ class TestValidateCorpus:
             ])
             errors = validate_corpus(path)
             # Chaque entrée a plusieurs problèmes à la fois (tags vide,
-            # explanation manquante, command manquante) — on vérifie que les
+            # explanation manquante, command manquante)   on vérifie que les
             # DEUX entrées cassées remontent, pas seulement la première.
             assert any("broken_1" in e for e in errors)
             assert any("broken_2" in e for e in errors)
@@ -108,7 +108,7 @@ class TestValidateCorpus:
 
     def test_reference_requires_content_field(self):
         """kind=reference : documentation de syntaxe (ex: la clé `version:`
-        d'un docker-compose.yml) — pas une commande, pas un tip, pas une
+        d'un docker-compose.yml)   pas une commande, pas un tip, pas une
         erreur, mais un 4e type légitime rencontré dans le vrai corpus."""
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)

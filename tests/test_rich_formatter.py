@@ -1,4 +1,4 @@
-"""Tests for infra/rich_formatter.py — vérifie la logique, pas les couleurs."""
+"""Tests for infra/rich_formatter.py   vérifie la logique, pas les couleurs."""
 
 import pytest
 from io import StringIO

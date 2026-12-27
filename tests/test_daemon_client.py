@@ -3,7 +3,7 @@ Tests pour infra/daemon_client.py
 
 Couvre : ping, _send_request (timeout/refus), search (ok/fallback),
          send_reload, respawn.
-Zéro connexion réseau réelle — tout est mocké via unittest.mock.
+Zéro connexion réseau réelle   tout est mocké via unittest.mock.
 """
 
 import json
@@ -122,11 +122,11 @@ class TestSearch:
 
     def test_uses_a_longer_timeout_for_the_first_search_after_successful_respawn(self):
         # The daemon defers loading the actual ML model until the first
-        # real query (see semantic_matcher.py's fit()/match() split) — so a
+        # real query (see semantic_matcher.py's fit()/match() split)   so a
         # successful ping/respawn is not a signal that the model itself is
         # ready. That first-query model load is normally ~3s but can take
         # much longer, well past the module's default per-request TIMEOUT
-        # (1.0s) — governing this specific request by it would report a
+        # (1.0s)   governing this specific request by it would report a
         # spurious failure even though the daemon is genuinely about to
         # answer (mirrors the same fix already applied to the Rust client).
         with patch("everycli.infra.daemon_client.ping", return_value=False), \
@@ -168,7 +168,7 @@ class TestRespawnCommand:
         # A frozen build's sys.executable is the exe itself, not a Python
         # interpreter: it must be passed the sentinel arg directly, and
         # must NOT go through the `daemon` Typer subcommand, since that
-        # touches Rich's console — which crashes under a fully detached
+        # touches Rich's console   which crashes under a fully detached
         # process (no console) with stdio redirected to NUL.
         with patch.object(sys, "frozen", True, create=True):
             assert _respawn_command() == [sys.executable, DAEMON_RUNNER_ARG]

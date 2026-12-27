@@ -180,6 +180,6 @@ Si le daemon Linux démarre lentement, attends la fin du premier calcul des embe
 
 ## Références
 
-- [ONNX Runtime — installation](https://onnxruntime.ai/docs/install/)
-- [ONNX Runtime — releases](https://github.com/microsoft/onnxruntime/releases)
+- [ONNX Runtime   installation](https://onnxruntime.ai/docs/install/)
+- [ONNX Runtime   releases](https://github.com/microsoft/onnxruntime/releases)
 - [Artefact ONNX EveryCli](https://huggingface.co/Michelhe/everycli-minilm-ft-boosted-onnx)

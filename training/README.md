@@ -6,13 +6,13 @@ improve retrieval on CLI-specific jargon, without touching dataset generation
 
 ## Workflow
 
-1. `python training/build_pairs.py` — builds `training/pairs.jsonl` from the
+1. `python training/build_pairs.py`   builds `training/pairs.jsonl` from the
    current corpus (`everycli/data/commands/*.yaml`), excluding every scenario
    used as ground truth in `eval/confusion_set.yaml`. That file is the
    non-regression gate for the result of step 2, so it must never also be
    training data.
 2. Open `training/finetune.ipynb` on [Google Colab](https://colab.research.google.com/)
-   (free T4 GPU is enough for this model size and pair count — training takes
+   (free T4 GPU is enough for this model size and pair count   training takes
    minutes) or run it locally with a GPU. It fine-tunes with
    `MultipleNegativesRankingLoss` and checkpoints to Google Drive so a
    free-tier disconnect doesn't lose progress.
@@ -27,8 +27,8 @@ improve retrieval on CLI-specific jargon, without touching dataset generation
 
 ## Files
 
-- `build_pairs.py` — training pair construction (unit tested in
+- `build_pairs.py`   training pair construction (unit tested in
   `tests/test_build_pairs.py`).
-- `pairs.jsonl` — generated training data, versioned so changes are visible
+- `pairs.jsonl`   generated training data, versioned so changes are visible
   in review.
-- `finetune.ipynb` — the actual training run; manual/interactive by nature.
+- `finetune.ipynb`   the actual training run; manual/interactive by nature.

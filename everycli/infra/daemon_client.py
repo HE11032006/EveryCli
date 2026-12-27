@@ -1,5 +1,5 @@
 """
-EveryCLI Daemon Client — côté CLI.
+EveryCLI Daemon Client   côté CLI.
 
 Responsabilité unique : envoyer une requête au daemon et retourner
 la réponse, ou signaler proprement que le daemon est indisponible.
@@ -31,7 +31,7 @@ RESPAWN_WAIT = 10.0   # secondes max pour attendre le daemon après respawn
 # Typer/Click ne touche à quoi que ce soit. Nécessaire car un process
 # entièrement détaché (DETACHED_PROCESS, pas de console du tout) avec stdio
 # redirigés vers NUL fait planter Rich (`console.print`) dès sa première
-# tentative de sonder la console — un `print()` simple, lui, s'en sort très
+# tentative de sonder la console   un `print()` simple, lui, s'en sort très
 # bien. `daemon.py::start_daemon()` n'utilise que des `print()` simples.
 DAEMON_RUNNER_ARG = "__internal_daemon_runner__"
 
@@ -46,7 +46,7 @@ class DaemonResult:
 
 @dataclass
 class DaemonError:
-    """Erreur daemon — le caller doit basculer en fallback."""
+    """Erreur daemon   le caller doit basculer en fallback."""
     reason: str
     code: str = "DAEMON_UNAVAILABLE"
 
@@ -54,11 +54,11 @@ class DaemonError:
 # ── Communication bas-niveau ──────────────────────────────────────────────────
 
 # Le daemon ne charge le vrai modèle ML qu'à la première vraie requête (voir
-# semantic_matcher.py — un cache hit sur les embeddings du corpus fait
+# semantic_matcher.py   un cache hit sur les embeddings du corpus fait
 # esquiver _load_model() au boot). Un ping/respawn réussi ne dit donc rien
 # sur l'état du modèle. Ce chargement différé coûte normalement ~3s, mais
 # peut prendre bien plus longtemps selon la machine (disque/antivirus
-# scannant les fichiers de torch pour la première fois) — bien au-delà du
+# scannant les fichiers de torch pour la première fois)   bien au-delà du
 # TIMEOUT par défaut. Miroir du fix déjà appliqué côté client Rust.
 POST_RESPAWN_SEARCH_TIMEOUT = 30.0
 
@@ -96,12 +96,12 @@ def _respawn_command() -> list[str]:
     """
     Commande à lancer pour démarrer le daemon en arrière-plan.
 
-    En build gelé (PyInstaller), `sys.executable` est l'exe lui-même — pas un
+    En build gelé (PyInstaller), `sys.executable` est l'exe lui-même   pas un
     interpréteur Python, donc `-m` n'a aucun sens pour lui ; on lui passe
     alors directement `DAEMON_RUNNER_ARG`. En install source, on passe par
     `-m everycli.everycli`, le même point d'entrée public que partout
     ailleurs. Dans les deux cas, `everycli.everycli:main` intercepte cet
-    argument sentinelle avant Typer/Click — voir `DAEMON_RUNNER_ARG`.
+    argument sentinelle avant Typer/Click   voir `DAEMON_RUNNER_ARG`.
     """
     if getattr(sys, "frozen", False):
         return [sys.executable, DAEMON_RUNNER_ARG]
@@ -148,11 +148,11 @@ def _respawn_daemon() -> bool:
 #       3. Respawn échoue → DaemonError (caller bascule en fallback)
 #     """
 #     if not ping():
-#         # Daemon absent — on tente un respawn silencieux
+#         # Daemon absent   on tente un respawn silencieux
 #         import sys as _sys
 #         from rich.console import Console
 #         Console().print(
-#             "  [yellow]⚡ Daemon absent — démarrage automatique...[/yellow]",
+#             "  [yellow]⚡ Daemon absent   démarrage automatique...[/yellow]",
 #             highlight=False,
 #         )
 #         ok = _respawn_daemon()
@@ -188,11 +188,11 @@ def search(query: str, top_k: int = 1, console=None) -> DaemonResult | DaemonErr
     context = ProjectContextDetector().detect()
     payload = {"action": "search", "query": query, "top_k": top_k, "context": context}
 
-    # 1. Ping rapide — si le daemon est absent on tente un respawn avant d'envoyer
+    # 1. Ping rapide   si le daemon est absent on tente un respawn avant d'envoyer
     just_respawned = False
     if not ping():
         (console or __import__("rich.console", fromlist=["Console"]).Console()).print(
-            "  [yellow]⚡ Daemon absent — démarrage automatique...[/yellow]",
+            "  [yellow]⚡ Daemon absent   démarrage automatique...[/yellow]",
             highlight=False,
         )
         ok = _respawn_daemon()

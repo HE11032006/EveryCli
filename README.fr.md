@@ -4,7 +4,7 @@
 
 > **Ne cherche plus tes commandes : décris ce que tu veux faire.**
 
-**EveryCli** est un assistant en ligne de commande piloté par le langage naturel. Tu décris ton intention — en français ou en anglais — et l'outil retrouve la commande shell correspondante dans un corpus local. La recherche s'exécute entièrement sur ta machine : un daemon Rust natif combine une correspondance lexicale et un reranking sémantique via ONNX Runtime, sans clé API ni appel réseau. Le passage de l'ancien flux Python/PyInstaller à cette pile Rust native signifie que l'utilisateur final n'a plus besoin de Rust, Cargo ou Python — une archive précompilée suffit.
+**EveryCli** est un assistant en ligne de commande piloté par le langage naturel. Tu décris ton intention   en français ou en anglais   et l'outil retrouve la commande shell correspondante dans un corpus local. La recherche s'exécute entièrement sur ta machine : un daemon Rust natif combine une correspondance lexicale et un reranking sémantique via ONNX Runtime, sans clé API ni appel réseau. Le passage de l'ancien flux Python/PyInstaller à cette pile Rust native signifie que l'utilisateur final n'a plus besoin de Rust, Cargo ou Python   une archive précompilée suffit.
 
 > **La sécurité d'abord.** EveryCli **ne lance jamais** une commande à ta place. Les résultats sont affichés pour que tu les relises ; `--run` demande toujours une confirmation, et les wrappers shell se contentent de placer la commande dans un buffer éditable.
 
@@ -12,20 +12,20 @@
 
 ## Genèse & objectif
 
-EveryCli est né d'une petite friction quotidienne. Chaque fois qu'une commande CLI m'échappait, je la demandais à un LLM en ligne — et chaque recherche ajoutait souvent deux ou trois secondes d'attente. Ce délai paraît court, mais il suffit parfois à sortir du contexte : on change d'onglet, on commence une autre tâche, puis il faut reconstruire mentalement ce qu'on était en train de faire. Dans les interfaces numériques, l'attention ne se partage pas sans coût ; le changement rapide de tâche augmente la charge de reprise et le risque de perdre le fil [1].
+EveryCli est né d'une petite friction quotidienne. Chaque fois qu'une commande CLI m'échappait, je la demandais à un LLM en ligne   et chaque recherche ajoutait souvent deux ou trois secondes d'attente. Ce délai paraît court, mais il suffit parfois à sortir du contexte : on change d'onglet, on commence une autre tâche, puis il faut reconstruire mentalement ce qu'on était en train de faire. Dans les interfaces numériques, l'attention ne se partage pas sans coût ; le changement rapide de tâche augmente la charge de reprise et le risque de perdre le fil [1].
 
-L'idée était donc de garder cette boucle **dans le terminal** — décrire l'intention, obtenir rapidement une commande depuis un corpus *local*, puis enrichir progressivement son **propre** jeu de commandes avec `add` / `list` / `remove`. Le choix n'est pas de remplacer un grand modèle distant par un modèle local prétendument supérieur : c'est d'accepter un modèle plus compact et un périmètre maîtrisé pour réduire la latence, préserver le contexte et éviter un détour vers un autre onglet. Quand la couverture locale ne suffit pas, `everycli ask` reste disponible comme aide LLM optionnelle. L'objectif est simple : moins d'attente, moins de changement de contexte et toujours le contrôle de ce qui s'exécute réellement [1].
+L'idée était donc de garder cette boucle **dans le terminal**   décrire l'intention, obtenir rapidement une commande depuis un corpus *local*, puis enrichir progressivement son **propre** jeu de commandes avec `add` / `list` / `remove`. Le choix n'est pas de remplacer un grand modèle distant par un modèle local prétendument supérieur : c'est d'accepter un modèle plus compact et un périmètre maîtrisé pour réduire la latence, préserver le contexte et éviter un détour vers un autre onglet. Quand la couverture locale ne suffit pas, `everycli ask` reste disponible comme aide LLM optionnelle. L'objectif est simple : moins d'attente, moins de changement de contexte et toujours le contrôle de ce qui s'exécute réellement [1].
 
 > **Un modèle suffisamment rapide et disponible localement peut être plus utile, dans ce contexte, qu'un modèle plus lourd qui impose un aller-retour et une rupture d'attention.**
 
-[1]: https://www.nngroup.com/articles/serial-task-switching/ "Nielsen Norman Group — Serial Task Switching"
+[1]: https://www.nngroup.com/articles/serial-task-switching/ "Nielsen Norman Group   Serial Task Switching"
 
 ## Public cible
 
 | Public | Ce qu'apporte EveryCli |
 |---|---|
 | **Développeurs & utilisateurs avancés** | Décrire une intention plutôt que mémoriser des flags ; recherche bilingue FR/EN |
-| **Utilisateurs soucieux de confidentialité / hors ligne** | `search` fonctionne 100 % hors ligne — pas de cloud, pas de clé API, pas de télémétrie |
+| **Utilisateurs soucieux de confidentialité / hors ligne** | `search` fonctionne 100 % hors ligne   pas de cloud, pas de clé API, pas de télémétrie |
 | **Utilisateurs Linux & Windows** | Archives précompilées avec installeurs en une commande ; aucune toolchain requise |
 | **Testeurs de release** | Un runbook reproductible d'installation, recherche et désinstallation |
 | **Contributeurs & intégrateurs** | Un workspace Rust documenté, un protocole daemon et un contrat shell |
@@ -52,15 +52,15 @@ Le daemon écoute uniquement sur `127.0.0.1:51821` : ce n'est pas une API résea
 
 ## Fonctionnalités principales
 
-- **Recherche en langage naturel** — décris ce que tu veux faire au lieu de mémoriser la syntaxe, dans un corpus organisé par namespace (Git, Docker, Compose, npm, SSH, Python, Linux…).
-- **Classement hybride local** — la correspondance lexicale et le reranking sémantique ONNX sont fusionnés sur ta machine pour rapprocher les commandes réellement pertinentes, sans envoyer ta requête dans le cloud.
-- **Recherche bilingue** — formule ta demande en français, en anglais ou dans une requête mixte, ce qui évite de devoir traduire mentalement une commande ou sa description.
-- **Daemon local rapide** — le modèle reste chargé sur `127.0.0.1:51821`, ce qui permet aux recherches répétées de répondre en quelques centaines de millisecondes après le premier chargement ; cet ordre de grandeur a été observé sur le matériel testé et le même daemon natif est prévu pour Ubuntu/Linux comme pour Windows, afin de rester dans le rythme de travail au lieu d'attendre une requête distante.
-- **Possibilité d'ajouter tes propres commandes** — avec `add`, `list` et `remove`, tu construis progressivement ton corpus personnel ; tes fichiers restent séparés du corpus intégré et sont conservés lors des mises à jour.
-- **Assistance IA optionnelle** — si aucune commande locale ne correspond suffisamment, `everycli ask` permet de demander une proposition à une API compatible OpenAI, puis de l'ajouter à ton corpus pour éviter de refaire plus tard une requête distante pour le même besoin.
-- **Revue avant exécution** — Sentinel (`everycli plan`) peut relire une commande récupérée et signaler les risques avant que tu décides de l'exécuter.
-- **Intégration au shell** — le sélecteur interactif, `--json`, `--copy` et le protocole `--shell` permettent de passer d'une recherche humaine à un usage scriptable, sans exécution automatique.
-- **Installation sans dépendances de développement** — une release précompilée contient les binaires, le modèle, le tokenizer, le runtime et le corpus ; l'utilisateur final n'a besoin ni de Rust, ni de Cargo, ni de Python.
+- **Recherche en langage naturel**   décris ce que tu veux faire au lieu de mémoriser la syntaxe, dans un corpus organisé par namespace (Git, Docker, Compose, npm, SSH, Python, Linux…).
+- **Classement hybride local**   la correspondance lexicale et le reranking sémantique ONNX sont fusionnés sur ta machine pour rapprocher les commandes réellement pertinentes, sans envoyer ta requête dans le cloud.
+- **Recherche bilingue**   formule ta demande en français, en anglais ou dans une requête mixte, ce qui évite de devoir traduire mentalement une commande ou sa description.
+- **Daemon local rapide**   le modèle reste chargé sur `127.0.0.1:51821`, ce qui permet aux recherches répétées de répondre en quelques centaines de millisecondes après le premier chargement ; cet ordre de grandeur a été observé sur le matériel testé et le même daemon natif est prévu pour Ubuntu/Linux comme pour Windows, afin de rester dans le rythme de travail au lieu d'attendre une requête distante.
+- **Possibilité d'ajouter tes propres commandes**   avec `add`, `list` et `remove`, tu construis progressivement ton corpus personnel ; tes fichiers restent séparés du corpus intégré et sont conservés lors des mises à jour.
+- **Assistance IA optionnelle**   si aucune commande locale ne correspond suffisamment, `everycli ask` permet de demander une proposition à une API compatible OpenAI, puis de l'ajouter à ton corpus pour éviter de refaire plus tard une requête distante pour le même besoin.
+- **Revue avant exécution**   Sentinel (`everycli plan`) peut relire une commande récupérée et signaler les risques avant que tu décides de l'exécuter.
+- **Intégration au shell**   le sélecteur interactif, `--json`, `--copy` et le protocole `--shell` permettent de passer d'une recherche humaine à un usage scriptable, sans exécution automatique.
+- **Installation sans dépendances de développement**   une release précompilée contient les binaires, le modèle, le tokenizer, le runtime et le corpus ; l'utilisateur final n'a besoin ni de Rust, ni de Cargo, ni de Python.
 
 ---
 
@@ -70,7 +70,7 @@ Le moyen le plus simple est d'utiliser l'installeur directement depuis la branch
 
 > Utilise la prochaine release corrigée **v1.2.1 ou ultérieure**. La release publique `v1.2.0` a été publiée avec une bibliothèque ONNX Runtime trop ancienne pour la version du crate `ort` utilisée par le daemon ; elle ne doit pas être présentée comme une installation sémantique fonctionnelle.
 
-### Ubuntu/Linux x86_64 — installation rapide
+### Ubuntu/Linux x86_64   installation rapide
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/HE11032006/EveryCli/main/install.sh | bash
@@ -85,7 +85,7 @@ everycli search "comment annuler mon dernier commit"
 
 Si `everycli` n'est pas encore reconnu, ouvre simplement un nouveau terminal. Le premier démarrage peut être plus lent : le daemon charge le modèle et calcule les embeddings du corpus. Les recherches suivantes profitent du daemon déjà chargé et du cache disque.
 
-### Windows x86_64 — installation rapide
+### Windows x86_64   installation rapide
 
 Dans **PowerShell**, exécute :
 
@@ -121,7 +121,7 @@ L'archive complète contient le client, le daemon, `model.onnx`, `tokenizer.json
 
 ### macOS
 
-macOS est **compilé et testé par la CI**, mais aucune archive macOS installable n'est publiée pour le moment — le runtime natif et l'installeur doivent encore être validés de bout en bout.
+macOS est **compilé et testé par la CI**, mais aucune archive macOS installable n'est publiée pour le moment   le runtime natif et l'installeur doivent encore être validés de bout en bout.
 
 **Guide complet :** prérequis, installation en une commande, installation depuis une archive, vérification des checksums, désinstallation et dépannage → **[docs/tutorial_installation.md](docs/tutorial_installation.md)**.
 
@@ -170,7 +170,7 @@ Tu peux ainsi transformer une commande trouvée une seule fois en raccourci loca
 
 ## `everycli ask` & Sentinel
 
-`search` est le chemin **local** principal — corpus + daemon Rust, sans clé API. Deux compagnons optionnels existent :
+`search` est le chemin **local** principal   corpus + daemon Rust, sans clé API. Deux compagnons optionnels existent :
 
 - **`everycli ask`** appelle une **API compatible OpenAI** pour proposer une commande, une explication, un avertissement et des tags, puis propose de l'enregistrer dans ton corpus personnel. Ce n'est *pas* le classement local de `search`.
 - **Sentinel** (`everycli plan`) est un planificateur **Python** séparé qui effectue une revue d'une commande déjà récupérée. Il n'exécute jamais de shell à ta place.
@@ -206,7 +206,7 @@ Les installeurs remplacent les défauts de dev par des chemins absolus. Une entr
 
 ## Intégration shell
 
-EveryCli sépare l'interface humaine du protocole des wrappers pour qu'une commande ne soit jamais exécutée par surprise. Le mode `--shell` (`-s`) écrit **uniquement** la commande résolue sur `stdout` (sans newline final), envoie les diagnostics sur `stderr`, et **n'exécute rien** — idéal pour les wrappers Bash/Zsh/PowerShell qui placent la commande dans un buffer éditable.
+EveryCli sépare l'interface humaine du protocole des wrappers pour qu'une commande ne soit jamais exécutée par surprise. Le mode `--shell` (`-s`) écrit **uniquement** la commande résolue sur `stdout` (sans newline final), envoie les diagnostics sur `stderr`, et **n'exécute rien**   idéal pour les wrappers Bash/Zsh/PowerShell qui placent la commande dans un buffer éditable.
 
 ```bash
 everycli search "annuler mon dernier commit" --shell
@@ -218,7 +218,7 @@ Pour rester déterministe, `--shell` ne se combine pas avec `-i`, `--run`, `--co
 
 ## Build & tests
 
-Pour une release précompilée tu n'en as pas besoin — cette partie s'adresse aux développeurs qui construisent un bundle local.
+Pour une release précompilée tu n'en as pas besoin   cette partie s'adresse aux développeurs qui construisent un bundle local.
 
 ```bash
 # Binaires Rust
@@ -308,4 +308,4 @@ Le code est distribué sous licence **MIT** ; la documentation sous licence **Cr
 
 ---
 
-<div align="center"><sub>EveryCli — pour les développeurs qui préfèrent décrire une intention plutôt que mémoriser des flags.</sub></div>
+<div align="center"><sub>EveryCli   pour les développeurs qui préfèrent décrire une intention plutôt que mémoriser des flags.</sub></div>

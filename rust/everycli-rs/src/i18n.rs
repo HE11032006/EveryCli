@@ -137,10 +137,10 @@ Clés de configuration : language (en|fr), api_key, api_url, api_model, provider
     pub fn ambiguous_action_target(&self, id: &str, command: &str) -> String {
         match self {
             Lang::En => format!(
-                "Multiple results: using the first result for the requested action — {id} ({command})"
+                "Multiple results: using the first result for the requested action   {id} ({command})"
             ),
             Lang::Fr => format!(
-                "Plusieurs résultats : action appliquée au premier résultat — {id} ({command})"
+                "Plusieurs résultats : action appliquée au premier résultat   {id} ({command})"
             ),
         }
     }
@@ -284,8 +284,8 @@ Clés de configuration : language (en|fr), api_key, api_url, api_model, provider
 
     pub fn daemon_reloaded(&self) -> &'static str {
         match self {
-            Lang::En => "Daemon reloaded — available immediately.",
-            Lang::Fr => "Daemon rechargé — disponible immédiatement.",
+            Lang::En => "Daemon reloaded   available immediately.",
+            Lang::Fr => "Daemon rechargé   disponible immédiatement.",
         }
     }
 

@@ -105,7 +105,7 @@ class TestYamlLoader:
         assert scenarios[0].id == "test_scenario"
 
     def test_tip_entries_are_loaded_as_scenarios(self, caplog):
-        """Tips are now valid Scenarios (kind='tip') — they are indexed and
+        """Tips are now valid Scenarios (kind='tip')   they are indexed and
         displayed, not silently skipped, and don't trigger a 'mal formée' warning."""
         with tempfile.TemporaryDirectory() as tmpdir:
             path = Path(tmpdir)
@@ -159,7 +159,7 @@ class TestYamlLoader:
 
     def test_command_entry_with_missing_explanation_is_still_loaded(self, caplog):
         """A `kind: command` entry with a missing field is loaded with empty string
-        for that field (lenient loader) — a separate validator (validate_corpus.py)
+        for that field (lenient loader)   a separate validator (validate_corpus.py)
         catches schema issues explicitly."""
         with tempfile.TemporaryDirectory() as tmpdir:
             path = Path(tmpdir)

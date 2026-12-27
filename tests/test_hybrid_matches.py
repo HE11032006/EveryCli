@@ -1,4 +1,4 @@
-"""Tests for infra/hybrid_matcher.py — uses fakes, no real models."""
+"""Tests for infra/hybrid_matcher.py   uses fakes, no real models."""
 
 import pytest
 from everycli.core.models import Command, Scenario

@@ -1,5 +1,5 @@
 """
-DaemonServer — serveur TCP asynchrone pour EveryCli.
+DaemonServer   serveur TCP asynchrone pour EveryCli.
 """
 
 import asyncio
@@ -80,7 +80,7 @@ class DaemonServer:
         # Le daemon est un process résident: son propre cwd n'a aucun rapport
         # avec le dossier où l'utilisateur tape sa commande. Le client détecte
         # le contexte (composer.json, .git, ...) dans SON cwd et le transmet
-        # ici — voir daemon_client.py.
+        # ici   voir daemon_client.py.
         context = request.get("context", None)
 
         try:

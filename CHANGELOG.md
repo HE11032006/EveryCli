@@ -2,7 +2,7 @@
 
 Ce fichier consigne les changements techniques d’EveryCli par domaine. Il ne remplace pas l’historique Git chronologique et ne constitue pas un document de présentation.
 
-## Unreleased — Reverie Hacks 2026
+## Unreleased   Reverie Hacks 2026
 
 ### Architecture et exécution
 

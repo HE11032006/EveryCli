@@ -4,7 +4,7 @@
 
 > **Stop hunting for commands. Describe what you want to do.**
 
-**EveryCli** is a natural-language command-line assistant. You describe your intent — in English or French — and it retrieves the matching shell command from a local corpus. Search runs entirely on your machine: a native Rust daemon combines lexical matching with semantic reranking through ONNX Runtime, with no API key and no network call. The move from the historical Python/PyInstaller flow to this native Rust stack means end users no longer need Rust, Cargo or Python — a prebuilt archive is enough.
+**EveryCli** is a natural-language command-line assistant. You describe your intent   in English or French   and it retrieves the matching shell command from a local corpus. Search runs entirely on your machine: a native Rust daemon combines lexical matching with semantic reranking through ONNX Runtime, with no API key and no network call. The move from the historical Python/PyInstaller flow to this native Rust stack means end users no longer need Rust, Cargo or Python   a prebuilt archive is enough.
 
 > **Safety first.** EveryCli **never** runs a command on your behalf. Results are shown for you to read; `--run` always asks for confirmation, and shell wrappers only place the command in an editable buffer.
 
@@ -12,20 +12,20 @@
 
 ## Origin & purpose
 
-EveryCli grew out of a small daily friction. Whenever a CLI command slipped my mind, I'd ask an online LLM — and each lookup added two or three seconds of waiting. That delay sounds small, but it can be enough to break context: you switch to another tab, start another task, and later have to reconstruct what you were doing. Digital attention is not split without cost; rapid task switching increases the effort of resuming context and the risk of losing the thread [1].
+EveryCli grew out of a small daily friction. Whenever a CLI command slipped my mind, I'd ask an online LLM   and each lookup added two or three seconds of waiting. That delay sounds small, but it can be enough to break context: you switch to another tab, start another task, and later have to reconstruct what you were doing. Digital attention is not split without cost; rapid task switching increases the effort of resuming context and the risk of losing the thread [1].
 
-The idea was to keep that loop **inside the terminal** — describe the intent, get a command quickly from a *local* corpus, and gradually grow your **own** set of commands with `add` / `list` / `remove`. The goal is not to claim that a compact local model is universally better than a large remote one. It is to accept a smaller, controlled scope when that reduces latency, preserves context and avoids a detour to another tab. When local coverage is not enough, `everycli ask` remains available as an optional LLM assistant. The objective is simple: less waiting, fewer context switches, and continued control over what actually runs [1].
+The idea was to keep that loop **inside the terminal**   describe the intent, get a command quickly from a *local* corpus, and gradually grow your **own** set of commands with `add` / `list` / `remove`. The goal is not to claim that a compact local model is universally better than a large remote one. It is to accept a smaller, controlled scope when that reduces latency, preserves context and avoids a detour to another tab. When local coverage is not enough, `everycli ask` remains available as an optional LLM assistant. The objective is simple: less waiting, fewer context switches, and continued control over what actually runs [1].
 
 > **In this setting, a model that is fast and available locally can be more useful than a heavier model that imposes a round-trip and breaks attention.**
 
-[1]: https://www.nngroup.com/articles/serial-task-switching/ "Nielsen Norman Group — Serial Task Switching"
+[1]: https://www.nngroup.com/articles/serial-task-switching/ "Nielsen Norman Group   Serial Task Switching"
 
 ## Who it's for
 
 | Audience | What EveryCli offers |
 |---|---|
 | **Developers & power users** | Describe an intent instead of memorizing flags; bilingual EN/FR search |
-| **Privacy-conscious / offline users** | `search` works fully offline — no cloud, no API key, no telemetry |
+| **Privacy-conscious / offline users** | `search` works fully offline   no cloud, no API key, no telemetry |
 | **Linux & Windows users** | Prebuilt archives with one-command installers; no toolchain required |
 | **Release testers** | A reproducible install/search/uninstall runbook |
 | **Contributors & integrators** | A documented Rust workspace, daemon protocol and shell contract |
@@ -52,15 +52,15 @@ The daemon listens only on `127.0.0.1:51821`; it is not a public network API. It
 
 ## Key features
 
-- **Natural-language search** — describe what you want to do instead of memorizing syntax, using a corpus organized by namespace (Git, Docker, Compose, npm, SSH, Python, Linux…).
-- **Hybrid local ranking** — lexical matching and ONNX semantic reranking are fused on your machine to surface relevant commands without sending your query to the cloud.
-- **Bilingual search** — write your request in English, French or a mixed query, without mentally translating a command or its description.
-- **Fast local daemon** — the model stays loaded on `127.0.0.1:51821`, allowing repeated searches to answer in a few hundred milliseconds after the first load on tested hardware, on Ubuntu/Linux and Windows, so you can stay in the work rhythm instead of waiting for a remote request.
-- **Add your own commands** — with `add`, `list` and `remove`, you gradually build a personal corpus; its files remain separate from the built-in corpus and survive updates.
-- **Optional AI assistance** — when no local command matches sufficiently, `everycli ask` can request a proposal from an OpenAI-compatible API and add it to your corpus, so you do not need to repeat a remote lookup for the same need later.
-- **Review before execution** — Sentinel (`everycli plan`) can review a retrieved command and flag risks before you decide whether to run it.
-- **Shell integration** — the interactive picker, `--json`, `--copy` and deterministic `--shell` protocol support human and scriptable workflows without automatic execution.
-- **No development dependencies for end users** — a prebuilt release includes the binaries, model, tokenizer, runtime and corpus; end users do not need Rust, Cargo or Python.
+- **Natural-language search**   describe what you want to do instead of memorizing syntax, using a corpus organized by namespace (Git, Docker, Compose, npm, SSH, Python, Linux…).
+- **Hybrid local ranking**   lexical matching and ONNX semantic reranking are fused on your machine to surface relevant commands without sending your query to the cloud.
+- **Bilingual search**   write your request in English, French or a mixed query, without mentally translating a command or its description.
+- **Fast local daemon**   the model stays loaded on `127.0.0.1:51821`, allowing repeated searches to answer in a few hundred milliseconds after the first load on tested hardware, on Ubuntu/Linux and Windows, so you can stay in the work rhythm instead of waiting for a remote request.
+- **Add your own commands**   with `add`, `list` and `remove`, you gradually build a personal corpus; its files remain separate from the built-in corpus and survive updates.
+- **Optional AI assistance**   when no local command matches sufficiently, `everycli ask` can request a proposal from an OpenAI-compatible API and add it to your corpus, so you do not need to repeat a remote lookup for the same need later.
+- **Review before execution**   Sentinel (`everycli plan`) can review a retrieved command and flag risks before you decide whether to run it.
+- **Shell integration**   the interactive picker, `--json`, `--copy` and deterministic `--shell` protocol support human and scriptable workflows without automatic execution.
+- **No development dependencies for end users**   a prebuilt release includes the binaries, model, tokenizer, runtime and corpus; end users do not need Rust, Cargo or Python.
 
 ---
 
@@ -70,7 +70,7 @@ The simplest path is to run the installer directly from the `main` branch. It do
 
 > Use the next corrected release, **v1.2.1 or later**. The public `v1.2.0` release shipped an ONNX Runtime library that is too old for the `ort` crate version used by the daemon; it should not be presented as a working semantic installation.
 
-### Ubuntu/Linux x86_64 — quick install
+### Ubuntu/Linux x86_64   quick install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/HE11032006/EveryCli/main/install.sh | bash
@@ -85,7 +85,7 @@ everycli search "how to undo my last commit"
 
 If `everycli` is not recognized yet, open a new terminal. The first start may take longer while the daemon loads the model and computes corpus embeddings; later searches benefit from the warm daemon and disk cache.
 
-### Windows x86_64 — quick install
+### Windows x86_64   quick install
 
 In **PowerShell**, run:
 
@@ -121,7 +121,7 @@ The complete archive contains the client, daemon, `model.onnx`, `tokenizer.json`
 
 ### macOS
 
-macOS is **compiled and tested by CI**, but no installable macOS archive is published yet — the native runtime and installer still need end-to-end validation.
+macOS is **compiled and tested by CI**, but no installable macOS archive is published yet   the native runtime and installer still need end-to-end validation.
 
 **Full guide:** prerequisites, one-command installation, archive installation, checksum verification, uninstall and troubleshooting → **[docs/tutorial_installation.md](docs/tutorial_installation.md)**.
 
@@ -170,7 +170,7 @@ This turns a command found once into a reusable local shortcut. Personal command
 
 ## `everycli ask` & Sentinel
 
-`search` is the main **local** path — corpus + Rust daemon, no API key. Two optional companions exist:
+`search` is the main **local** path   corpus + Rust daemon, no API key. Two optional companions exist:
 
 - **`everycli ask`** calls an **OpenAI-compatible API** to propose a command, explanation, warning and tags, then offers to save it to your personal corpus. It is *not* the local ranking of `search`.
 - **Sentinel** (`everycli plan`) is a separate **Python** planner that reviews an already-retrieved command. It never executes a shell command for you.
@@ -206,7 +206,7 @@ Installers replace the dev defaults with absolute paths. A corpus entry is a YAM
 
 ## Shell integration
 
-EveryCli separates the human interface from the wrapper protocol so a command is never executed by surprise. The `--shell` (`-s`) mode prints **only** the resolved command to `stdout` (no trailing newline), sends diagnostics to `stderr`, and does **not** confirm or run anything — ideal for Bash/Zsh/PowerShell wrappers that place the command in an editable buffer.
+EveryCli separates the human interface from the wrapper protocol so a command is never executed by surprise. The `--shell` (`-s`) mode prints **only** the resolved command to `stdout` (no trailing newline), sends diagnostics to `stderr`, and does **not** confirm or run anything   ideal for Bash/Zsh/PowerShell wrappers that place the command in an editable buffer.
 
 ```bash
 everycli search "undo my last commit" --shell
@@ -218,7 +218,7 @@ To stay deterministic, `--shell` does not combine with `-i`, `--run`, `--copy`, 
 
 ## Build & tests
 
-For a prebuilt release you don't need this — it targets developers building a local bundle.
+For a prebuilt release you don't need this   it targets developers building a local bundle.
 
 ```bash
 # Rust binaries
@@ -308,4 +308,4 @@ Code is released under the **MIT License**; documentation under a **Creative Com
 
 ---
 
-<div align="center"><sub>EveryCli — for developers who would rather describe an intent than memorize flags.</sub></div>
+<div align="center"><sub>EveryCli   for developers who would rather describe an intent than memorize flags.</sub></div>

@@ -1,6 +1,6 @@
 """
 Semantic matcher using sentence-transformers.
-With embedding cache — encodes once, loads instantly after.
+With embedding cache   encodes once, loads instantly after.
 """
 
 import os
@@ -36,7 +36,7 @@ from everycli.core.models import Scenario
 from everycli.core.interfaces import Matcher as MatcherProtocol
 
 # Fine-tuned on the EveryCli corpus from the paraphrase-multilingual-MiniLM-L12-v2
-# base model (see training/) — validated against eval/confusion_set.yaml before
+# base model (see training/)   validated against eval/confusion_set.yaml before
 # adoption (66/66 top-1, 66/66 top-3, no regression from the base model).
 MODEL_NAME = "Michelhe/everycli-minilm-ft-boosted"
 CACHE_DIR = Path.home() / ".everycli" / "cache"
@@ -79,7 +79,7 @@ class SemanticMatcher:
                             break
 
                 # Explicit override for evaluating a fine-tuned model without
-                # a code change — wins over both the default name and the
+                # a code change   wins over both the default name and the
                 # PyInstaller bundle lookup above.
                 override = os.environ.get("EVERYCLI_MODEL_PATH")
                 if override:
@@ -150,7 +150,7 @@ class SemanticMatcher:
             try:
                 return np.load(str(path))
             except Exception:
-                # Cache corrompu — on le supprime
+                # Cache corrompu   on le supprime
                 path.unlink(missing_ok=True)
         return None
 
@@ -159,7 +159,7 @@ class SemanticMatcher:
             self._cache_dir.mkdir(parents=True, exist_ok=True)
             np.save(str(self._cache_path(key)), embeddings)
         except Exception as e:
-            # Cache non critique — on continue sans
+            # Cache non critique   on continue sans
             print(f"[cache] Impossible de sauvegarder : {e}")
 
     def _compute_cache_key(self, documents: list[str]) -> str:
@@ -181,7 +181,7 @@ class SemanticMatcher:
             self._fitted = True
             return  # Cache hit -> On esquive le _load_model() qui coûte 3s
 
-        # Cache miss — on charge le modèle, on encode et on sauvegarde
+        # Cache miss   on charge le modèle, on encode et on sauvegarde
         self._load_model()
         # On encode en float16 pour économiser 50% de RAM sur les embeddings
         self._embeddings = self._model.encode(

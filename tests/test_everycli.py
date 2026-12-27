@@ -12,7 +12,7 @@ from everycli.infra.daemon_client import DAEMON_RUNNER_ARG
 def test_configure_console_encoding_prevents_unicode_crash_on_restrictive_encodings():
     # Rich crashes with UnicodeEncodeError (masking the real error) instead
     # of degrading gracefully when stdout/stderr use a legacy Windows
-    # codepage (cp1252) — e.g. redirected to a file, or launched via Task
+    # codepage (cp1252)   e.g. redirected to a file, or launched via Task
     # Scheduler with no real console. This must not raise.
     stream = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
     _configure_console_encoding(stream)
@@ -26,7 +26,7 @@ def test_configure_console_encoding_ignores_streams_without_reconfigure():
 
 
 def test_main_calls_start_daemon_directly_for_the_runner_sentinel():
-    # Bypasses Typer/Click and Rich entirely — required so a fully detached
+    # Bypasses Typer/Click and Rich entirely   required so a fully detached
     # respawned process (no console, stdio redirected to NUL) doesn't crash
     # trying to print through Rich before the daemon is even up.
     with patch("sys.argv", ["everycli", DAEMON_RUNNER_ARG]), \

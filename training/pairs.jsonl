@@ -554,7 +554,7 @@
 {"text_a": "Redémarrer un conteneur", "text_b": "Arrête et redémarre un conteneur. Utile après un changement de configuration."}
 {"text_a": "docker redémarrer restart conteneur relancer reboot", "text_b": "Redémarrer un conteneur"}
 {"text_a": "Voir les détails complets d'un conteneur", "text_b": "docker inspect nom-conteneur"}
-{"text_a": "Voir les détails complets d'un conteneur", "text_b": "Affiche toute la configuration du conteneur en JSON — réseau, volumes, variables d'environnement."}
+{"text_a": "Voir les détails complets d'un conteneur", "text_b": "Affiche toute la configuration du conteneur en JSON   réseau, volumes, variables d'environnement."}
 {"text_a": "docker inspect détails voir configuration conteneur info ip réseau", "text_b": "Voir les détails complets d'un conteneur"}
 {"text_a": "Voir tous les volumes Docker", "text_b": "docker volume ls"}
 {"text_a": "Voir tous les volumes Docker", "text_b": "Affiche tous les volumes Docker disponibles sur ta machine."}

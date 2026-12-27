@@ -1,5 +1,5 @@
 """
-benchmark_speed.py — Mesure la latence du moteur de recherche EveryCLI.
+benchmark_speed.py   Mesure la latence du moteur de recherche EveryCLI.
 
 Teste si chaque requête est traitée en moins de 100ms (hors chargement initial).
 Exécuter depuis la racine du projet, avec le venv activé :
@@ -61,7 +61,7 @@ for query in QUERIES:
     hits = engine.search(query, top_k=1)
     elapsed_ms = (time.perf_counter() - t_start) * 1000
 
-    top_id = hits[0].scenario.id if hits else "—"
+    top_id = hits[0].scenario.id if hits else " "
     status = "✅ OK" if elapsed_ms < TARGET_MS else "❌ LENT"
     if elapsed_ms < TARGET_MS:
         results_ok += 1

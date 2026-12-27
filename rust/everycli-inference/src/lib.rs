@@ -1,4 +1,4 @@
-//! Inférence sémantique 100% Rust via ONNX Runtime — remplace le pipeline
+//! Inférence sémantique 100% Rust via ONNX Runtime   remplace le pipeline
 //! Python (`sentence-transformers`) de `everycli/infra/semantic_matcher.py`.
 //!
 //! API validée fonctionnellement dans `rust/onnx-bench` (voir
@@ -41,7 +41,7 @@ fn ort_err<E: std::fmt::Display>(e: E) -> anyhow::Error {
 /// Charge `onnxruntime` dynamiquement depuis le chemin donné (DLL/so/dylib).
 ///
 /// À appeler **une seule fois**, avant toute création de [`SemanticEncoder`]
-/// — c'est une initialisation globale au process, pas par instance.
+///   c'est une initialisation globale au process, pas par instance.
 ///
 /// On charge dynamiquement (plutôt que de lier statiquement à la
 /// compilation) pour éviter un conflit de liaison MSVC rencontré sous
@@ -64,7 +64,7 @@ pub fn init_runtime(dylib_path: impl AsRef<Path>) -> Result<()> {
     Ok(())
 }
 
-/// Encodeur sémantique — charge un modèle ONNX + son tokenizer, et produit
+/// Encodeur sémantique   charge un modèle ONNX + son tokenizer, et produit
 /// des embeddings de phrase via mean pooling masqué par l'attention_mask.
 ///
 /// `model_dir` doit contenir `model.onnx` et `tokenizer.json` (voir
@@ -151,7 +151,7 @@ impl SemanticEncoder {
     }
 }
 
-/// Mean pooling masqué par l'attention_mask — indexation directe (pas de
+/// Mean pooling masqué par l'attention_mask   indexation directe (pas de
 /// vues/slices intermédiaires) pour éviter tout problème d'emprunt.
 fn mean_pool(last_hidden_state: &ArrayViewD<f32>, attention_mask: &Array2<i64>) -> Array2<f32> {
     let shape = last_hidden_state.shape();
@@ -219,7 +219,7 @@ mod tests {
     }
 
     // NOTE : pas de test ici qui charge un vrai modèle ONNX (nécessiterait
-    // de committer un modèle dans le repo ou de le télécharger en CI) — les
+    // de committer un modèle dans le repo ou de le télécharger en CI)   les
     // tests d'intégration contre le vrai modèle et le corpus réel sont une
     // case non cochée du HACKATHON_PLAN.md, Axe 1, à faire séparément.
 }

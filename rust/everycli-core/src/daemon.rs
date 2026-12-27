@@ -86,7 +86,7 @@ pub fn ping(config: &DaemonConfig) -> bool {
 }
 
 /// Send one `search` request. Does not ping first and never respawns the
-/// daemon — callers that want the ping-then-respawn-then-retry flow should
+/// daemon   callers that want the ping-then-respawn-then-retry flow should
 /// use [`search`].
 fn search_once_no_ping(
     config: &DaemonConfig,
@@ -127,7 +127,7 @@ pub fn reload(config: &DaemonConfig) -> bool {
 /// Ping the daemon, then send one `search` request. Returns
 /// [`DaemonError::Unavailable`] without attempting the search if the ping
 /// fails (mirrors `everycli/infra/daemon_client.py`'s ping-before-search
-/// guard, minus the respawn step — see [`search`] for that).
+/// guard, minus the respawn step   see [`search`] for that).
 pub fn search_once(
     config: &DaemonConfig,
     query: &str,
@@ -153,8 +153,8 @@ fn search_with(
             if respawn() {
                 // The very first real search right after a cold respawn
                 // commonly needs several seconds (semantic model load is
-                // deferred to the first query — see POST_RESPAWN_SEARCH_TIMEOUT)
-                // — governing it by the caller's normal steady-state
+                // deferred to the first query   see POST_RESPAWN_SEARCH_TIMEOUT)
+                //   governing it by the caller's normal steady-state
                 // per-request timeout would report a spurious failure even
                 // though the daemon is genuinely up and about to answer.
                 let mut warm_config = *config;
@@ -190,11 +190,11 @@ fn poll_until_ready(
 const RESPAWN_POLL_INTERVAL: Duration = Duration::from_millis(200);
 const RESPAWN_TIMEOUT: Duration = Duration::from_secs(10);
 // The daemon defers loading the actual ML model until the first real query
-// (see semantic_matcher.py's `fit()` — a corpus-embeddings cache hit skips
+// (see semantic_matcher.py's `fit()`   a corpus-embeddings cache hit skips
 // `_load_model()` entirely, so `ping` succeeding is not a signal that the
 // model itself is ready). That first-query model load is normally ~3s but
 // can take much longer depending on the machine (disk/AV scanning torch's
-// files for the first time) — 30s gives real headroom without hanging the
+// files for the first time)   30s gives real headroom without hanging the
 // CLI indefinitely if the daemon is genuinely broken.
 const POST_RESPAWN_SEARCH_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -204,7 +204,7 @@ const POST_RESPAWN_SEARCH_TIMEOUT: Duration = Duration::from_secs(30);
 /// download to the simple convention already documented in `bin/everycli`)
 /// and the actual OS-prefixed names `build.yml`'s release job really ships
 /// (`everycli-windows-full.exe`, `everycli-linux-full`,
-/// `everycli-macos-full`, and their `-lite` counterparts) — a real,
+/// `everycli-macos-full`, and their `-lite` counterparts)   a real,
 /// as-downloaded release asset only ever matches the latter.
 const SIBLING_DAEMON_NAMES: &[&str] = &[
     "everycli-daemon",
@@ -219,7 +219,7 @@ const SIBLING_DAEMON_NAMES: &[&str] = &[
 ];
 
 /// Sentinel argument recognized by `everycli.everycli:main` before Typer/
-/// Click or Rich ever run — must match `daemon_client.DAEMON_RUNNER_ARG`
+/// Click or Rich ever run   must match `daemon_client.DAEMON_RUNNER_ARG`
 /// exactly. A fully detached process (no console at all) with stdio
 /// redirected to null crashes the instant Rich's `console.print` tries to
 /// probe terminal capabilities; `start_daemon()`'s plain `print()` calls
@@ -231,7 +231,7 @@ const DAEMON_RUNNER_ARG: &str = "__internal_daemon_runner__";
 /// order: an explicit override (`EVERYCLI_DAEMON_BIN`, mirrors
 /// `bin/everycli`'s `DAEMON_BIN` and `everycli.ps1`'s `$env:EVERYCLI_BIN`),
 /// then conventional sibling names in `dir` (the directory the current
-/// `everycli-rs` exe lives in). Only entries that exist on disk are kept —
+/// `everycli-rs` exe lives in). Only entries that exist on disk are kept  
 /// a caller who downloaded only the Rust binary correctly gets an empty
 /// list rather than attempting to spawn a nonexistent file.
 fn daemon_binary_candidates(dir: &Path, env_override: Option<&str>) -> Vec<PathBuf> {
@@ -250,7 +250,7 @@ fn daemon_binary_candidates(dir: &Path, env_override: Option<&str>) -> Vec<PathB
     candidates.into_iter().filter(|path| path.is_file()).collect()
 }
 
-/// Spawn `program` with `args`, detached from this process on every OS —
+/// Spawn `program` with `args`, detached from this process on every OS  
 /// mirrors `daemon_client.py::_respawn_daemon`'s `subprocess.Popen(...)`.
 fn spawn_detached(program: &Path, args: &[&str]) -> std::io::Result<std::process::Child> {
     let mut command = Command::new(program);
@@ -261,7 +261,7 @@ fn spawn_detached(program: &Path, args: &[&str]) -> std::io::Result<std::process
 /// Start the daemon detached from this process, trying (in order): a
 /// sibling Full/Lite binary next to the current `everycli-rs` exe, then
 /// `python`/`python3` on PATH running `-m everycli.everycli
-/// <DAEMON_RUNNER_ARG>` (dev/source installs) — mirrors
+/// <DAEMON_RUNNER_ARG>` (dev/source installs)   mirrors
 /// `daemon_client.py::_respawn_command`.
 ///
 /// Windows tries `python` first: `python3` there is frequently just the
@@ -317,7 +317,7 @@ fn spawn_detached_with(command: &mut Command) -> std::io::Result<std::process::C
 }
 
 /// Spawn the daemon and wait (up to [`RESPAWN_TIMEOUT`]) until it answers a
-/// ping — mirrors `daemon_client.py::_respawn_daemon`.
+/// ping   mirrors `daemon_client.py::_respawn_daemon`.
 pub fn respawn_daemon(config: &DaemonConfig, repo_root: &Path) -> bool {
     if !spawn_daemon_process(repo_root) {
         return false;
@@ -432,7 +432,7 @@ mod tests {
     fn daemon_binary_candidates_recognizes_the_real_os_prefixed_release_asset_name() {
         // build.yml's release job actually ships `everycli-windows-full.exe`,
         // `everycli-linux-full`, `everycli-macos-full` (and `-lite` variants)
-        // — not the unprefixed `everycli-full` name. A user who downloads the
+        //   not the unprefixed `everycli-full` name. A user who downloads the
         // release as-is, without renaming anything, must still be found.
         let dir = tempdir();
         let os_prefix = if cfg!(target_os = "windows") {
@@ -568,7 +568,7 @@ mod tests {
         let hits = super::search_with(&config, "docker build", 1, || {
             // Simulates the daemon coming up as a side effect of respawning.
             // search_with only makes one more connection after a successful
-            // respawn (search_once_no_ping — no extra ping), so serve one reply.
+            // respawn (search_once_no_ping   no extra ping), so serve one reply.
             let listener = TcpListener::bind(("127.0.0.1", port)).unwrap();
             thread::spawn(move || {
                 if let Ok((mut stream, _)) = listener.accept() {
@@ -593,7 +593,7 @@ mod tests {
         drop(listener);
 
         // The passed-in config's timeout (200ms) is deliberately too short
-        // for the 600ms-delayed reply below — the very first real search
+        // for the 600ms-delayed reply below   the very first real search
         // right after a cold respawn commonly needs several seconds
         // (semantic model warm-up), so it must not be governed by the
         // caller's normal steady-state per-request timeout.

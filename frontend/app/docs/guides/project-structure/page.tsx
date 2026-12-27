@@ -59,12 +59,12 @@ export default function HowItWorksPage() {
             ? [
                 "Un scoreur lexical maison gère le recouvrement de mots-clés.",
                 "Un modèle MiniLM multilingue (affiné sur le corpus EveryCli, exécuté localement via ONNX Runtime) apporte la similarité sémantique.",
-                "Un indice de namespace (par ex. le mot « docker » dans la requête) bonusse les résultats correspondants — ce n’est jamais un filtre dur, donc une commande personnelle ajoutée via everycli add dans un autre namespace reste joignable.",
+                "Un indice de namespace (par ex. le mot « docker » dans la requête) bonusse les résultats correspondants   ce n’est jamais un filtre dur, donc une commande personnelle ajoutée via everycli add dans un autre namespace reste joignable.",
               ]
             : [
                 "A custom lexical scorer handles exact keyword overlap.",
                 "A multilingual MiniLM model (fine-tuned on the EveryCli corpus, run locally via ONNX Runtime) contributes semantic similarity.",
-                "A namespace hint (e.g. the word “docker” in the query) adds a bonus to matching results — it is never a hard filter, so a personal command added via everycli add in a different namespace stays reachable.",
+                "A namespace hint (e.g. the word “docker” in the query) adds a bonus to matching results   it is never a hard filter, so a personal command added via everycli add in a different namespace stays reachable.",
               ]
         }
       />

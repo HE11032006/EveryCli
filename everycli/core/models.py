@@ -1,6 +1,6 @@
 """
 Core domain models for EveryCLI.
-Pure dataclasses — no external dependencies, no side effects.
+Pure dataclasses   no external dependencies, no side effects.
 """
 
 from dataclasses import dataclass, field
@@ -60,7 +60,7 @@ class Scenario:
     solutions: list[str] = field(default_factory=list)
     """
     The ecosystem this scenario belongs to (git, docker, composer, npm...).
-    Always derived from the source YAML filename — never from tags or id —
+    Always derived from the source YAML filename   never from tags or id  
     so it's guaranteed present and consistent, unlike free-text tags.
     """
 

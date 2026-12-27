@@ -924,7 +924,7 @@
 {"text_a": "docker redémarrer restart conteneur relancer reboot", "text_b": "docker restart nom-conteneur"}
 {"text_a": "docker redémarrer restart conteneur relancer reboot", "text_b": "docker redémarrer restart conteneur relancer reboot"}
 {"text_a": "Voir les détails complets d'un conteneur", "text_b": "docker inspect nom-conteneur"}
-{"text_a": "Voir les détails complets d'un conteneur", "text_b": "Affiche toute la configuration du conteneur en JSON — réseau, volumes, variables d'environnement."}
+{"text_a": "Voir les détails complets d'un conteneur", "text_b": "Affiche toute la configuration du conteneur en JSON   réseau, volumes, variables d'environnement."}
 {"text_a": "Voir les détails complets d'un conteneur docker inspect détails voir configuration conteneur info ip réseau", "text_b": "Voir les détails complets d'un conteneur"}
 {"text_a": "docker inspect détails voir configuration conteneur info ip réseau", "text_b": "docker inspect nom-conteneur"}
 {"text_a": "docker inspect détails voir configuration conteneur info ip réseau", "text_b": "docker inspect détails voir configuration conteneur info ip réseau"}

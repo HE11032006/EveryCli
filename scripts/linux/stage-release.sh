@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Assemble un dossier "dist/linux" qui imite ce qu'une vraie release GitHub
-# contiendrait — sert à tester install.sh localement, et deviendra la base
+# contiendrait   sert à tester install.sh localement, et deviendra la base
 # du job de packaging CI plus tard. Miroir de scripts/windows/stage-release.ps1.
 #
 # Usage (depuis la racine du repo) :

@@ -1,6 +1,6 @@
 """
 Tests for infra/semantic_matcher.py
-These tests are slower than the rest — they load a real model.
+These tests are slower than the rest   they load a real model.
 Marked with 'slow' so they can be skipped in fast CI runs.
 """
 
@@ -60,7 +60,7 @@ class TestSemanticMatcher:
 
     def test_semantic_understanding_stash(self, scenarios):
         """
-        Le vrai test sémantique — TF-IDF raterait ça.
+        Le vrai test sémantique   TF-IDF raterait ça.
         La requête ne contient pas le mot 'stash'.
         """
         matcher = SemanticMatcher()

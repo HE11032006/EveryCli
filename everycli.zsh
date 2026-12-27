@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-# EveryCli Zsh integration — source this file from your ~/.zshrc
+# EveryCli Zsh integration   source this file from your ~/.zshrc
 #
 # Usage:
 #   echo '. /path/to/EveryCli/everycli.zsh' >> ~/.zshrc
@@ -48,7 +48,7 @@ evc() {
     local query="$*"
 
     # The child process writes the rich display to stderr, and only the raw
-    # command to stdout — so we capture stdout cleanly here.
+    # command to stdout   so we capture stdout cleanly here.
     local selected
     selected="$(_everycli_run "$query" 2>/dev/tty)"
     local exit_code=$?
@@ -58,9 +58,9 @@ evc() {
     fi
 
     # Insert the command into the ZLE buffer so the user can review/edit
-    # before pressing Enter — we NEVER execute automatically.
+    # before pressing Enter   we NEVER execute automatically.
     if [[ -n "$ZLE_STATE" ]]; then
-        # We're in ZLE (normal interactive shell) — use zle to insert
+        # We're in ZLE (normal interactive shell)   use zle to insert
         print -z "$selected"
     else
         # Fallback (e.g. inside a script): just print it

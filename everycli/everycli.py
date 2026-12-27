@@ -1,5 +1,5 @@
 """
-EveryCLI — entry point.
+EveryCLI   entry point.
 As thin as possible: wire dependencies, boot, run.
 """
 
@@ -20,8 +20,8 @@ def _configure_console_encoding(stream) -> None:
     """Make output resilient to legacy Windows codepages (cp1252, etc.).
 
     Rich crashes with `UnicodeEncodeError` instead of the actual error being
-    reported when stdout/stderr aren't UTF-8-capable — e.g. redirected to a
-    file, or launched detached with no real console — masking the real
+    reported when stdout/stderr aren't UTF-8-capable   e.g. redirected to a
+    file, or launched detached with no real console   masking the real
     failure behind a confusing secondary crash. Replacing unencodable
     characters instead of raising keeps error reporting working everywhere.
     """
@@ -248,12 +248,12 @@ def plan(
         command_plan = LocalCommandPlanner().plan(results[0])
 
     checks = "\n".join(f"  • {check}" for check in command_plan.preflight_checks)
-    confirmation = "Oui — relis et confirme avant exécution." if command_plan.confirmation_required else "Non, mais relis la commande."
+    confirmation = "Oui   relis et confirme avant exécution." if command_plan.confirmation_required else "Non, mais relis la commande."
     content = (
         f"[bold]{command_plan.title}[/bold]\n\n"
         f"[cyan]{command_plan.command}[/cyan]\n\n"
         f"{command_plan.explanation}\n\n"
-        f"[bold]Risque :[/bold] {command_plan.risk.value.upper()} — {command_plan.risk_reason}\n"
+        f"[bold]Risque :[/bold] {command_plan.risk.value.upper()}   {command_plan.risk_reason}\n"
         f"[bold]Confirmation requise :[/bold] {confirmation}\n\n"
         f"[bold]À vérifier avant de continuer :[/bold]\n{checks}\n\n"
         f"[dim]Source : {command_plan.source_id} · Planificateur : {planner_name} · Aucune commande n'a été exécutée.[/dim]"
@@ -529,7 +529,7 @@ def history(
 def main():
     # Intercepted before Typer/Click ever sees argv: this is how the daemon
     # respawns itself (see `daemon_client._respawn_command`). It must not
-    # touch Rich (`console`/`app`) at all — a fully detached respawned
+    # touch Rich (`console`/`app`) at all   a fully detached respawned
     # process (no console, stdio redirected to NUL) crashes the moment Rich
     # tries to probe terminal capabilities, whereas `start_daemon()`'s plain
     # `print()` calls are safe.

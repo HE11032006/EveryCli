@@ -33,7 +33,7 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parent / "pairs.jsonl"
 
 
 def load_expected_ids(confusion_set_path: Path) -> set[str]:
-    """IDs already used as ground truth in the eval gate — never train on these."""
+    """IDs already used as ground truth in the eval gate   never train on these."""
     data = yaml.safe_load(confusion_set_path.read_text(encoding="utf-8")) or {}
     return {case["expected_id"] for case in data.get("cases", [])}
 

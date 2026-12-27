@@ -2,7 +2,7 @@
 Tests for core/models.py and core/interfaces.py
 
 TDD : these tests define the expected behavior.
-No external dependencies — pure unit tests.
+No external dependencies   pure unit tests.
 """
 
 import pytest

@@ -26,7 +26,7 @@ struct DisplayHit {
     score: f32,
 }
 
-/// Keep only hits whose `tags` contain `env`, case-insensitively — mirrors
+/// Keep only hits whose `tags` contain `env`, case-insensitively   mirrors
 /// `everycli.py`'s `env.lower() in r.scenario.tags` filter.
 fn filter_by_env<'a>(hits: &'a [DisplayHit], env: &str) -> Vec<&'a DisplayHit> {
     let env = env.to_lowercase();
@@ -36,7 +36,7 @@ fn filter_by_env<'a>(hits: &'a [DisplayHit], env: &str) -> Vec<&'a DisplayHit> {
 }
 
 /// True when the top two scores are within 5% of each other and the top
-/// score is nonzero — mirrors `everycli.py`'s auto-disambiguation (O4) rule.
+/// score is nonzero   mirrors `everycli.py`'s auto-disambiguation (O4) rule.
 fn should_disambiguate(hits: &[DisplayHit]) -> bool {
     match hits {
         [first, second, ..] => first.score > 0.0 && (first.score - second.score) < 0.05,
@@ -409,7 +409,7 @@ fn pick_interactive(hits: &[DisplayHit], lang: Lang) -> Option<usize> {
         .enumerate()
         .map(|(index, hit)| Choice {
             index,
-            label: format!("{}  —  {}", hit.command, localized_explanation(hit, lang)),
+            label: format!("{}     {}", hit.command, localized_explanation(hit, lang)),
         })
         .collect();
 
@@ -544,9 +544,9 @@ fn user_data_dir() -> PathBuf {
     Path::new(&home).join(".everycli").join("commands")
 }
 
-/// `everycli add` — ajoute une commande personnalisée via une série de
+/// `everycli add`   ajoute une commande personnalisée via une série de
 /// prompts, l'écrit dans le corpus utilisateur, et demande au daemon de
-/// recharger s'il tourne (best effort — pas bloquant s'il n'est pas
+/// recharger s'il tourne (best effort   pas bloquant s'il n'est pas
 /// joignable, la commande sera prise en compte au prochain démarrage).
 fn cmd_add(lang: Lang) -> Result<(), String> {
     let user_dir = user_data_dir();
@@ -1259,7 +1259,7 @@ struct AskResult {
     tags: Vec<String>,
 }
 
-/// `everycli ask <question>` — appelle l'API LLM configurée, affiche la
+/// `everycli ask <question>`   appelle l'API LLM configurée, affiche la
 /// commande retournée, et propose à l'utilisateur de l'ajouter au corpus.
 fn cmd_ask(query_parts: Vec<String>, lang: Lang) -> Result<(), String> {
     use owo_colors::Stream::Stdout;
@@ -1409,7 +1409,7 @@ fn cmd_ask(query_parts: Vec<String>, lang: Lang) -> Result<(), String> {
 
 /// Appel HTTP vers une API compatible OpenAI (`/v1/chat/completions`).
 /// Retourne un `AskResult` en parsant la réponse JSON manuellement pour
-/// éviter une dépendance lourde à serde_json — on cherche juste le contenu
+/// éviter une dépendance lourde à serde_json   on cherche juste le contenu
 /// du premier choix de message.
 fn call_llm_api(
     base_url: &str,

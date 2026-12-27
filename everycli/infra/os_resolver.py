@@ -1,6 +1,6 @@
 ﻿"""
 OS detection implementation.
-Depends on sys.platform only — no external libraries.
+Depends on sys.platform only   no external libraries.
 """
 
 import sys

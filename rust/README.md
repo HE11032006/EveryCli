@@ -5,7 +5,7 @@ replacement of the Python daemon. `everycli-rs search` talks to the existing
 Python daemon (the one keeping `paraphrase-multilingual-MiniLM-L12-v2` resident
 in RAM) over its TCP/JSON protocol on `127.0.0.1:51821`, and only falls back to
 a dependency-free, deterministic local lexical search over
-`everycli/data/commands/*.yaml` when the daemon can't be reached — the same
+`everycli/data/commands/*.yaml` when the daemon can't be reached   the same
 fallback shape as the Python CLI's `--no-daemon` path.
 
 ```powershell
@@ -18,14 +18,14 @@ cargo run --manifest-path rust/Cargo.toml -p everycli-rs -- search "docker build
 By default `search` pings the daemon, sends the query, and prints whatever the
 daemon (semantic + lexical hybrid) returns. If the daemon isn't running, it
 tries to start one detached, waits up to 10s for it to answer a ping, retries
-once, and — if that also fails — falls back to the local lexical search built
+once, and   if that also fails   falls back to the local lexical search built
 into `everycli-core`, printing one line to stderr explaining why. Pass
 `--no-daemon` to skip the daemon entirely and go straight to the local
 search.
 
 To start the daemon it first looks for a sibling Full/Lite binary next to
 the running `everycli-rs` exe (`everycli-daemon`, `everycli-full`, or
-`everycli-lite`, `.exe` on Windows) — set `EVERYCLI_DAEMON_BIN` to point at a
+`everycli-lite`, `.exe` on Windows)   set `EVERYCLI_DAEMON_BIN` to point at a
 specific binary instead. If none is found, it falls back to `python`/`python3`
 on `PATH` running `-m everycli.everycli daemon --start` (dev/source installs
 only).
@@ -58,7 +58,7 @@ higher-scored (but uncertain) result silently.
 
 Every tagged release (`v*`) publishes a native, dependency-free
 `everycli-rs` binary for Linux, macOS, and Windows, plus `everycli-data.zip`
-(the corpus) — see the repo's Releases page. Unlike the Full/Lite Python
+(the corpus)   see the repo's Releases page. Unlike the Full/Lite Python
 builds, this download has no bundled model: it's the fastest possible
 cold-start option and gets full semantic search automatically if a Full/Lite
 daemon happens to be running locally, otherwise it uses the local lexical
@@ -81,7 +81,7 @@ Set `EVERYCLI_DATA_DIR` instead of `--data` to avoid repeating the flag.
 
 ## What's intentionally not here yet
 
-Only `search` exists — `plan`, `daemon`, `add`, `list`, `export`, `import`,
+Only `search` exists   `plan`, `daemon`, `add`, `list`, `export`, `import`,
 `update`, and `history` stay Python-only for now. `--interactive` is a plain
 stdin picker rather than `pick`'s arrow-key TUI, since pulling in a TUI crate
 for one flag isn't worth it yet. The next migration step is parity evaluation

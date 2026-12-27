@@ -253,7 +253,7 @@ pub fn load_corpus(data_dir: impl AsRef<Path>) -> Result<Vec<Scenario>, CoreErro
 
 /// Load the built-in corpus AND a user-defined corpus (e.g. `~/.everycli/commands`,
 /// written by `everycli add`), merged into one list. The user directory is
-/// OPTIONAL — missing or empty is not an error (a fresh install has none
+/// OPTIONAL   missing or empty is not an error (a fresh install has none
 /// yet), unlike [`load_corpus`] on the built-in directory which does error
 /// on an empty/missing corpus.
 pub fn load_corpus_merged(
@@ -417,16 +417,16 @@ fn parse_inline_list(value: &str) -> Vec<String> {
 /// (explicit namespace routing + platform command availability), *without*
 /// requiring a positive lexical score. Exposed so a semantic reranking layer
 /// (see `everycli-daemon`) can score candidates that a pure lexical match
-/// would otherwise drop entirely — e.g. a paraphrase with zero token
+/// would otherwise drop entirely   e.g. a paraphrase with zero token
 /// overlap with the corpus, which is exactly the case semantic search is
 /// meant to catch. [`search`] uses this internally too.
 ///
-/// This is a HARD filter — scenarios outside the detected namespace are
+/// This is a HARD filter   scenarios outside the detected namespace are
 /// excluded entirely, with no way for a later scoring stage to reconsider
 /// them. That's appropriate for [`search`] (pure lexical, no semantic
 /// signal to safely relax the filter), but NOT for a hybrid lexical+semantic
 /// daemon: it would permanently hide any scenario whose namespace doesn't
-/// match a detected keyword — including user-added scenarios filed under a
+/// match a detected keyword   including user-added scenarios filed under a
 /// generic namespace (e.g. `everycli add`). For that case, use
 /// [`candidates_for_platform`] plus [`explicit_namespace`] as a soft scoring
 /// bonus instead of a hard filter.
@@ -447,7 +447,7 @@ pub fn filter_candidates<'a>(
         .collect()
 }
 
-/// Same as [`filter_candidates`] but WITHOUT namespace routing — only
+/// Same as [`filter_candidates`] but WITHOUT namespace routing   only
 /// platform command availability. Meant for callers (like `everycli-daemon`)
 /// that want to score the full corpus and use [`explicit_namespace`] as a
 /// soft bonus rather than a hard exclusion, so scenarios in unexpected or
@@ -461,7 +461,7 @@ pub fn candidates_for_platform<'a>(corpus: &'a [Scenario], platform: Platform) -
 
 /// Lexical score for a single scenario against `query` (0.0 when there is no
 /// overlap at all). Exposed alongside [`filter_candidates`] for the same
-/// reason — a semantic reranking layer needs the raw lexical component to
+/// reason   a semantic reranking layer needs the raw lexical component to
 /// build a hybrid score, not just the truncated top-k from [`search`].
 pub fn score(scenario: &Scenario, query: &str) -> f32 {
     lexical_score(scenario, &tokens(query), query)
@@ -542,7 +542,7 @@ fn lexical_score(scenario: &Scenario, query_tokens: &HashSet<String>, query: &st
 }
 
 /// Detect an explicit ecosystem keyword in `query` (e.g. "docker", "git",
-/// "npm") as a hard-route hint. Exposed as a public, standalone signal —
+/// "npm") as a hard-route hint. Exposed as a public, standalone signal  
 /// callers decide whether to use it as a hard filter ([`filter_candidates`])
 /// or a soft scoring bonus (recommended for any hybrid lexical+semantic
 /// search, see `everycli-daemon`).
@@ -551,7 +551,7 @@ pub fn explicit_namespace(query: &str) -> Option<String> {
     // stricte. Un fallback par tags (retiré ici) filtrait des candidats
     // AVANT le scoring hybride, empêchant le reranking sémantique de voir
     // des scénarios pertinents pour des paraphrases sans mot-clé explicite
-    // (ex: "annuler mon dernier commit" sans le mot "git") — exactement le
+    // (ex: "annuler mon dernier commit" sans le mot "git")   exactement le
     // cas d'usage que le sémantique est censé couvrir. Le laisser au
     // sémantique plutôt qu'à une heuristique de sous-chaîne bruitée.
     const ALIASES: &[(&str, &[&str])] = &[

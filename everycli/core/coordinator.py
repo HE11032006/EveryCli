@@ -1,5 +1,5 @@
 """
-SearchCoordinator — orchestre la recherche entre le mode Daemon et le mode Local.
+SearchCoordinator   orchestre la recherche entre le mode Daemon et le mode Local.
 """
 
 from typing import List, Optional
@@ -28,7 +28,7 @@ class SearchCoordinator:
             if isinstance(resp, DaemonResult):
                 return self._map_daemon_results(resp.results)
             
-            self.console.print("  [yellow]⚠ Daemon indisponible — basculement en mode direct.[/yellow]")
+            self.console.print("  [yellow]⚠ Daemon indisponible   basculement en mode direct.[/yellow]")
         
         return self._execute_local_search(query, top_k)
 
@@ -46,7 +46,7 @@ class SearchCoordinator:
             matcher=matcher,
             os_resolver=OSResolver(),
             # Ici on tourne dans le même process que l'utilisateur, donc le
-            # cwd est bien le sien — contrairement au daemon (voir daemon.py).
+            # cwd est bien le sien   contrairement au daemon (voir daemon.py).
             context_detector=ProjectContextDetector(),
         )
         

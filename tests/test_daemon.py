@@ -72,7 +72,7 @@ def test_search_reports_engine_failures():
 
 def test_start_daemon_binds_the_everycli_port_env_var(monkeypatch):
     # start_daemon() used to hardcode DaemonServer's default port (51821),
-    # silently ignoring EVERYCLI_PORT even though the client respects it —
+    # silently ignoring EVERYCLI_PORT even though the client respects it  
     # any client pointed at a non-default port could never reach a daemon
     # started this way.
     monkeypatch.setenv("EVERYCLI_PORT", "51999")

@@ -22,8 +22,8 @@ export default function ShellIntegrationPage() {
       <DocP>
         <DocCode>--shell</DocCode>
         {fr
-          ? " n’envoie que la commande résolue brute sur la sortie standard, sans saut de ligne final — tout le reste (namespace/id, commande, explication, score) va sur "
-          : " sends only the raw resolved command to standard output, with no trailing newline — everything else (namespace/id, command, explanation, score) goes to "}
+          ? " n’envoie que la commande résolue brute sur la sortie standard, sans saut de ligne final   tout le reste (namespace/id, commande, explication, score) va sur "
+          : " sends only the raw resolved command to standard output, with no trailing newline   everything else (namespace/id, command, explanation, score) goes to "}
         <DocCode>stderr</DocCode>
         {fr
           ? ". Il n’y a pas de confirmation dans le mode "
