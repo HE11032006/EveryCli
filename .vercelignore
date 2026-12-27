@@ -1,9 +1,9 @@
-rust
-everycli
-scripts
-tests
-docs
-target
+/rust
+/everycli
+/scripts
+/tests
+/docs
+/target
 **/*.onnx
 **/*.so
 **/*.dll
